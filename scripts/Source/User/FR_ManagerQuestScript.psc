@@ -1,0 +1,313 @@
+ScriptName FR_ManagerQuestScript Extends Quest
+{Central manager quest for Frontier Restoration: grants starter items, tracks all restored sites, handles Hybrid Contractor payments, and drives the pocket Command Slate.}
+
+Group RequiredForms
+    Potion Property FR_CommandSlate Auto Const
+    Potion Property FR_RestorationRelay Auto Const
+    MiscObject Property Credits001 Auto Const
+    MiscObject Property MatIron Auto Const
+    MiscObject Property MatAluminum Auto Const
+    MiscObject Property MatZeroWire Auto Const
+    Keyword Property FR_LinkSiteHome Auto Const
+    Faction Property FR_AllyFaction Auto Const
+    RefCollectionAlias Property FR_Alias_Consoles Auto Const
+    RefCollectionAlias Property FR_Alias_Modules Auto Const
+    RefCollectionAlias Property FR_Alias_Staff Auto Const
+EndGroup
+
+Group Messages
+    Message Property FR_Msg_SlateMain Auto Const
+    Message Property FR_Msg_HybridPay Auto Const
+    Message Property FR_Msg_DeployModule Auto Const
+    Message Property FR_Msg_OrderRelay Auto Const
+EndGroup
+
+Group Tuning
+    Int Property FR_RelayCreditCost = 1500 Auto Const
+    Float Property FR_RemoteModuleRadius = 60.0 Auto Const
+EndGroup
+
+Bool bStarterKitGranted = false
+FR_SiteConsoleScript[] ActiveSites
+
+; ============================================================================
+; Initialization & Save Load Recovery
+; ============================================================================
+
+Event OnQuestInit()
+    EnsureInitialized()
+    RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+    EnsureStarterKit()
+EndEvent
+
+Event Actor.OnPlayerLoadGame(Actor akSender)
+    EnsureInitialized()
+    EnsureStarterKit()
+    RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+EndEvent
+
+Function EnsureInitialized()
+    If ActiveSites == None
+        ActiveSites = new FR_SiteConsoleScript[0]
+    EndIf
+EndFunction
+
+Function EnsureStarterKit()
+    If bStarterKitGranted
+        Return
+    EndIf
+
+    Actor player = Game.GetPlayer()
+    If player == None
+        Return
+    EndIf
+
+    If FR_CommandSlate != None
+        player.AddItem(FR_CommandSlate, 1, true)
+    EndIf
+    If FR_RestorationRelay != None
+        player.AddItem(FR_RestorationRelay, 1, true)
+    EndIf
+
+    bStarterKitGranted = true
+    Debug.Notification("Frontier Restoration: Command Slate & Starter Relay added to Aid inventory.")
+EndFunction
+
+; ============================================================================
+; Site Registry
+; ============================================================================
+
+Function RegisterSite(FR_SiteConsoleScript akSite)
+    EnsureInitialized()
+    If akSite == None
+        Return
+    EndIf
+
+    If ActiveSites.Find(akSite) < 0
+        ActiveSites.Add(akSite)
+    EndIf
+
+    If FR_Alias_Consoles != None
+        FR_Alias_Consoles.AddRef(akSite)
+    EndIf
+EndFunction
+
+Function UnregisterSite(FR_SiteConsoleScript akSite)
+    EnsureInitialized()
+    If akSite == None
+        Return
+    EndIf
+
+    Int idx = ActiveSites.Find(akSite)
+    If idx >= 0
+        ActiveSites.Remove(idx)
+    EndIf
+
+    If FR_Alias_Consoles != None
+        FR_Alias_Consoles.RemoveRef(akSite)
+    EndIf
+EndFunction
+
+FR_SiteConsoleScript Function FindNearestSite(ObjectReference akOrigin, Float afMaxRadius = 60.0)
+    EnsureInitialized()
+    If akOrigin == None
+        Return None
+    EndIf
+
+    FR_SiteConsoleScript bestSite = None
+    Float bestDist = afMaxRadius
+    Int i = 0
+
+    While i < ActiveSites.Length
+        FR_SiteConsoleScript candidate = ActiveSites[i]
+        If candidate != None && candidate.Is3DLoaded()
+            Float dist = akOrigin.GetDistance(candidate)
+            If dist <= bestDist
+                bestDist = dist
+                bestSite = candidate
+            EndIf
+        EndIf
+        i += 1
+    EndWhile
+
+    Return bestSite
+EndFunction
+
+; ============================================================================
+; Hybrid Contractor Payment Helper
+; ============================================================================
+
+Bool Function TryPayHybridCost(Int aiFullCredits, Int aiDiscountCredits, Int aiIron, Int aiAluminum, Int aiZeroWire)
+    Actor player = Game.GetPlayer()
+    If player == None || Credits001 == None || FR_Msg_HybridPay == None
+        Return false
+    EndIf
+
+    Int choice = FR_Msg_HybridPay.Show(aiFullCredits as Float, aiDiscountCredits as Float, aiIron as Float, aiAluminum as Float, aiZeroWire as Float)
+
+    If choice == 0
+        ; Full Credits (Contractor Supply Drop)
+        Int playerCredits = player.GetItemCount(Credits001)
+        If playerCredits < aiFullCredits
+            Debug.Notification("Not enough Credits. Need " + aiFullCredits + " Credits (have " + playerCredits + ").")
+            Return false
+        EndIf
+        player.RemoveItem(Credits001, aiFullCredits, false)
+        Return true
+
+    ElseIf choice == 1
+        ; Discounted Credits + Scavenged Materials
+        Int curCredits = player.GetItemCount(Credits001)
+        Int curIron = 0
+        Int curAlum = 0
+        Int curWire = 0
+
+        If MatIron != None
+            curIron = player.GetItemCount(MatIron)
+        EndIf
+        If MatAluminum != None
+            curAlum = player.GetItemCount(MatAluminum)
+        EndIf
+        If MatZeroWire != None
+            curWire = player.GetItemCount(MatZeroWire)
+        EndIf
+
+        If curCredits < aiDiscountCredits || curIron < aiIron || curAlum < aiAluminum || curWire < aiZeroWire
+            Debug.Notification("Missing resources! Need " + aiDiscountCredits + " cr, " + aiIron + " Iron, " + aiAlumString(aiAluminum) + ", " + aiZeroWire + " Zero Wire.")
+            Return false
+        EndIf
+
+        If aiDiscountCredits > 0
+            player.RemoveItem(Credits001, aiDiscountCredits, false)
+        EndIf
+        If aiIron > 0 && MatIron != None
+            player.RemoveItem(MatIron, aiIron, false)
+        EndIf
+        If aiAluminum > 0 && MatAluminum != None
+            player.RemoveItem(MatAluminum, aiAluminum, false)
+        EndIf
+        If aiZeroWire > 0 && MatZeroWire != None
+            player.RemoveItem(MatZeroWire, aiZeroWire, false)
+        EndIf
+
+        Return true
+    EndIf
+
+    Return false
+EndFunction
+
+String Function aiAlumString(Int aiCount)
+    Return aiCount + " Aluminum"
+EndFunction
+
+; ============================================================================
+; Pocket Command Slate Menu
+; ============================================================================
+
+Function OpenCommandSlateMenu(Actor akPlayer)
+    EnsureInitialized()
+    If akPlayer == None || FR_Msg_SlateMain == None
+        Return
+    EndIf
+
+    Bool keepOpen = true
+    While keepOpen
+        Int choice = FR_Msg_SlateMain.Show(ActiveSites.Length as Float)
+
+        If choice == 0
+            ShowGlobalReport()
+        ElseIf choice == 1
+            WireAllPendingCredits(akPlayer)
+        ElseIf choice == 2
+            OpenModuleDeployPrompt(akPlayer)
+        ElseIf choice == 3
+            OrderRelayPrompt(akPlayer)
+        Else
+            keepOpen = false
+        EndIf
+    EndWhile
+EndFunction
+
+Function ShowGlobalReport()
+    If ActiveSites.Length == 0
+        Debug.MessageBox("Frontier Command Slate\n\nNo sites restored yet. Clear any abandoned mine, outpost, or space station and activate a Restoration Relay from your Aid inventory.")
+        Return
+    EndIf
+
+    String report = "Frontier Command Slate (" + ActiveSites.Length + " Sites)\n\n"
+    Int i = 0
+    While i < ActiveSites.Length
+        FR_SiteConsoleScript site = ActiveSites[i]
+        If site != None
+            report += site.GetStatusSummaryLine() + "\n"
+        EndIf
+        i += 1
+    EndWhile
+
+    Debug.MessageBox(report)
+EndFunction
+
+Function WireAllPendingCredits(Actor akPlayer)
+    Int totalWired = 0
+    Int i = 0
+
+    While i < ActiveSites.Length
+        FR_SiteConsoleScript site = ActiveSites[i]
+        If site != None
+            totalWired += site.CollectCreditsRemote()
+        EndIf
+        i += 1
+    EndWhile
+
+    If totalWired > 0 && Credits001 != None
+        akPlayer.AddItem(Credits001, totalWired, false)
+        Debug.Notification("Wired " + totalWired + " Credits from restored facilities.")
+    Else
+        Debug.Notification("No pending Credits available across restored sites.")
+    EndIf
+EndFunction
+
+Function OpenModuleDeployPrompt(Actor akPlayer, FR_SiteConsoleScript akExplicitSite = None)
+    FR_SiteConsoleScript targetSite = akExplicitSite
+    If targetSite == None
+        targetSite = FindNearestSite(akPlayer, FR_RemoteModuleRadius)
+    EndIf
+
+    If targetSite == None
+        Debug.Notification("Stand within " + (FR_RemoteModuleRadius as Int) + "m of one of your restored sites to deploy a module.")
+        Return
+    EndIf
+
+    If targetSite.GetStage() < 2
+        Debug.Notification(targetSite.GetSiteName() + " must reach Stage 2 before deploying Module Bundles.")
+        Return
+    EndIf
+
+    If FR_Msg_DeployModule == None
+        Return
+    EndIf
+
+    Int bundleChoice = FR_Msg_DeployModule.Show()
+    If bundleChoice >= 0 && bundleChoice <= 3
+        ; Buttons 0..3 map to Bundle IDs 1..4
+        targetSite.DeployOrToggleModule(bundleChoice + 1, akPlayer)
+    EndIf
+EndFunction
+
+Function OrderRelayPrompt(Actor akPlayer)
+    If FR_Msg_OrderRelay == None || FR_RestorationRelay == None || Credits001 == None
+        Return
+    EndIf
+
+    Int confirm = FR_Msg_OrderRelay.Show(FR_RelayCreditCost as Float)
+    If confirm == 0
+        Int playerCredits = akPlayer.GetItemCount(Credits001)
+        If playerCredits < FR_RelayCreditCost
+            Debug.Notification("Not enough Credits. Need " + FR_RelayCreditCost + " Credits.")
+            Return
+        EndIf
+        akPlayer.RemoveItem(Credits001, FR_RelayCreditCost, false)
+        akPlayer.AddItem(FR_RestorationRelay, 1, false)
+        Debug.Notification("Restoration Relay delivered to Aid inventory.")
+    EndIf
+EndFunction
