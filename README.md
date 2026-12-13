@@ -28,7 +28,7 @@ FrontierRestoration/
 │   ├── DESIGN.md                 # Architecture, cost tables, module layouts, CE2 rules
 │   └── CREATION_KIT_GUIDE.md     # Step-by-step Windows Creation Kit wiring & testing guide
 ├── scripts/
-│   ├── deploy_to_starfield.ps1   # Copies .psc files into Starfield\Data\Scripts\Source\User\
+│   ├── deploy_to_starfield.ps1   # Copies .psc files into Starfield\Data\Scripts\Source\
 │   └── Source/User/
 │       ├── FR_ManagerQuestScript.psc
 │       ├── FR_ModuleSpawnerScript.psc

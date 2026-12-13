@@ -19,7 +19,7 @@ Group Tuning
     Float Property MinSiteSpacing = 40.0 Auto Const
 EndGroup
 
-Event OnEffectStart(Actor akTarget, Actor akCaster)
+Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBaseEffect, float afMagnitude, float afDuration)
     Actor player = Game.GetPlayer()
     If akTarget != player || FR_ManagerQuest == None || FR_SiteConsole == None
         Return
@@ -61,11 +61,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
     consoleRef.MoveTo(player, offsetX, offsetY, 0.0, false)
     consoleRef.SetAngle(0.0, 0.0, yaw + 180.0)
 
-    String siteTitle = "Frontier Outpost"
-    Location curLoc = player.GetCurrentLocation()
-    If curLoc != None && curLoc.GetName() != ""
-        siteTitle = curLoc.GetName()
-    EndIf
+    String siteTitle = "Frontier Site #" + FR_ManagerQuest.AllocateSiteNumber()
 
     FR_SiteConsoleScript siteScript = consoleRef as FR_SiteConsoleScript
     If siteScript != None

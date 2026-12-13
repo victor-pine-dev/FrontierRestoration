@@ -262,7 +262,10 @@ Function SpawnYieldLockerNearConsole()
         Return
     EndIf
 
-    FR_ModuleSpawnerScript spawner = FR_ManagerQuest as FR_ModuleSpawnerScript
+    FR_ModuleSpawnerScript spawner = None
+    If FR_ManagerQuest != None
+        spawner = FR_ManagerQuest.GetModuleSpawner()
+    EndIf
     If spawner != None
         YieldLockerRef = spawner.SpawnRelative(Self, FR_DefaultYieldLocker, 1.3, 0.0, 0.0, 0.0, FR_ManagerQuest)
     Else
@@ -451,8 +454,12 @@ Function DeployOrToggleModule(Int aiBundleType, ObjectReference akAnchor)
         Return
     EndIf
 
-    FR_ModuleSpawnerScript spawner = FR_ManagerQuest as FR_ModuleSpawnerScript
-    If spawner == None || FR_ManagerQuest == None
+    If FR_ManagerQuest == None
+        Return
+    EndIf
+
+    FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+    If spawner == None
         Return
     EndIf
 
@@ -535,12 +542,14 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
     CancelTimerGameTime(1)
     CollectLocalYields(akPlayer)
 
-    FR_ModuleSpawnerScript spawner = FR_ManagerQuest as FR_ModuleSpawnerScript
-    If spawner != None && FR_ManagerQuest != None
-        spawner.DespawnBundle(WorkshopRefs, FR_ManagerQuest)
-        spawner.DespawnBundle(TradeHubRefs, FR_ManagerQuest)
-        spawner.DespawnBundle(CrewRefs, FR_ManagerQuest)
-        spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
+    If FR_ManagerQuest != None
+        FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+        If spawner != None
+            spawner.DespawnBundle(WorkshopRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(TradeHubRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(CrewRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
+        EndIf
     EndIf
 
     If YieldLockerRef != None

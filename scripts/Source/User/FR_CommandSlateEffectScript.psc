@@ -6,7 +6,7 @@ Group RequiredForms
     Potion Property FR_CommandSlate Auto Const
 EndGroup
 
-Event OnEffectStart(Actor akTarget, Actor akCaster)
+Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBaseEffect, float afMagnitude, float afDuration)
     Actor player = Game.GetPlayer()
     If akTarget != player
         Return

@@ -40,7 +40,7 @@ if ([string]::IsNullOrWhiteSpace($StarfieldPath) -or -not (Test-Path $StarfieldP
     throw "Could not auto-detect Starfield directory. Pass -StarfieldPath 'X:\path\to\Starfield'."
 }
 
-$TargetDir = Join-Path $StarfieldPath "Data\Scripts\Source\User"
+$TargetDir = Join-Path $StarfieldPath "Data\Scripts\Source"
 $Scripts = Get-ChildItem -Path $SourceDir -Filter "*.psc" -File
 
 if ($Scripts.Count -eq 0) {

@@ -10,7 +10,7 @@ All property names in the scripts use exact `FR_...` EditorIDs so Creation Kit's
 
 1. Install **Starfield** and **Starfield Creation Kit** from Steam.
 2. Launch Starfield Creation Kit once so it extracts/initializes its folders.
-   - *Tip:* If Creation Kit says base Papyrus source files are missing when compiling, extract `Tools\ContentResources.zip` inside your Starfield folder into `Data\Scripts\Source\` (keeping `Base/` intact, never overwriting `User/`).
+   - *Tip:* If Creation Kit says base Papyrus source files are missing when compiling, extract `Scripts/Source/` from `Tools\ContentResources.zip` into your Starfield `Data\` folder (so `Data\Scripts\Source\Starfield_Papyrus_Flags.flg` and base `.psc` headers exist).
 3. Clone this repository on Windows and run:
    ```powershell
    .\scripts\deploy_to_starfield.ps1

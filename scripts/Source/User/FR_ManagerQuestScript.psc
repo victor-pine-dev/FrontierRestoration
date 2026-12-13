@@ -28,7 +28,17 @@ Group Tuning
 EndGroup
 
 Bool bStarterKitGranted = false
+Int NextSiteNumber = 0
 FR_SiteConsoleScript[] ActiveSites
+
+Int Function AllocateSiteNumber()
+    NextSiteNumber += 1
+    Return NextSiteNumber
+EndFunction
+
+FR_ModuleSpawnerScript Function GetModuleSpawner()
+    Return (Self as Quest) as FR_ModuleSpawnerScript
+EndFunction
 
 ; ============================================================================
 ; Initialization & Save Load Recovery
