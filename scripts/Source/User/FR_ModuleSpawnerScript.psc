@@ -18,6 +18,19 @@ Group BundleFurniture
     Form Property FR_Mod_WorkLight Auto Const
 EndGroup
 
+Group FarmingFurniture
+    Form Property FR_Mod_HydroTower Auto Const
+    Form Property FR_Mod_HydroPlanter Auto Const
+    Form Property FR_Mod_CookingStation Auto Const
+    Form Property FR_Mod_FoodCooler Auto Const
+    Form Property FR_Mod_HydroBin Auto Const
+    Form Property FR_Mod_GreenhouseDome Auto Const
+    Form Property FR_Mod_GreenhousePod Auto Const
+    Form Property FR_Mod_CropPlanter Auto Const
+    Form Property FR_Mod_WaterTank Auto Const
+    Form Property FR_Mod_IrrigationDrone Auto Const
+EndGroup
+
 ; ============================================================================
 ; Relative Metric Placement Helper
 ; Starfield Papyrus units are meters. Yaw 0 = +Y (North), Yaw 90 = +X (East).
@@ -59,7 +72,8 @@ Function AppendIfValid(ObjectReference[] akList, ObjectReference akRef)
 EndFunction
 
 ; ============================================================================
-; Bundle Spawners (1=Workshop, 2=Trade Hub, 3=Crew Quarters, 4=Research/Med)
+; Bundle Spawners (1=Workshop, 2=Trade Hub, 3=Crew Quarters, 4=Research/Med,
+;                  5=Hydroponics Bay Indoor, 6=Outdoor Farm Plots & Greenhouse)
 ; ============================================================================
 
 ObjectReference[] Function SpawnBundle(Int aiBundleType, ObjectReference akAnchor, FR_ManagerQuestScript akMgr)
@@ -99,6 +113,26 @@ ObjectReference[] Function SpawnBundle(Int aiBundleType, ObjectReference akAncho
         AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_PharmaLab,    1.0, 2.6, 0.0, 180.0, akMgr))
         AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_MedCrate,     2.2, 2.1, 0.0, -135.0, akMgr))
         AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,    0.0, 2.0, 0.0, 0.0, akMgr))
+
+    ElseIf aiBundleType == 5
+        ; Hydroponics Bay (Indoor)
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroTower,     -1.6, 2.7, 0.0, 180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroTower,      1.6, 2.7, 0.0, 180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroPlanter,    0.0, 2.8, 0.0, 180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CookingStation, -2.7, 2.0, 0.0, 135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_FoodCooler,      2.6, 2.0, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroBin,        0.0, 1.9, 0.0, 0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,       0.0, 2.2, 0.0, 0.0, akMgr))
+
+    ElseIf aiBundleType == 6
+        ; Outdoor Farm Plots & Greenhouse
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_GreenhouseDome,  -2.2, 4.0, 0.0, 180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_GreenhousePod,    2.2, 4.0, 0.0, 180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CropPlanter,      0.0, 2.8, 0.0, 0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CropPlanter,      0.0, 4.6, 0.0, 0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WaterTank,        3.5, 2.5, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_IrrigationDrone, -3.2, 2.5, 0.0, 135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_FoodCooler,      -1.6, 2.0, 0.0, 180.0, akMgr))
     EndIf
 
     Return refs

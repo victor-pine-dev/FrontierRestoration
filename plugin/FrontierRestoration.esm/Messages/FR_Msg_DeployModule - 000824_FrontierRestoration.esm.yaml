@@ -23,4 +23,10 @@ MenuButtons:
     Value: Research & Med Bay
 - Text:
     TargetLanguage: English
+    Value: Hydroponics Bay (Indoor)
+- Text:
+    TargetLanguage: English
+    Value: Outdoor Farm Plots & Greenhouse
+- Text:
+    TargetLanguage: English
     Value: Cancel

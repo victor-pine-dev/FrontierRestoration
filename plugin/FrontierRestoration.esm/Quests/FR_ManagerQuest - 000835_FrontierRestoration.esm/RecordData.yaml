@@ -91,6 +91,36 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Mod_YieldLocker
       Object: 34CCBE:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_HydroTower
+      Object: 28B0ED:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_HydroPlanter
+      Object: 06D438:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_CookingStation
+      Object: 2B6A65:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_FoodCooler
+      Object: 2779FB:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_HydroBin
+      Object: 108701:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_GreenhouseDome
+      Object: 24DD7E:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_GreenhousePod
+      Object: 28B7BC:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_CropPlanter
+      Object: 066A87:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_WaterTank
+      Object: 2C5913:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_IrrigationDrone
+      Object: 28B84E:Starfield.esm
   Versioning:
   - Break0
   ExtraBindDataVersion: 0

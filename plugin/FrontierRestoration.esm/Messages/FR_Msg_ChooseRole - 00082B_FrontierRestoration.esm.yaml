@@ -20,4 +20,7 @@ MenuButtons:
     Value: Research Outpost (1400 cr + Components)
 - Text:
     TargetLanguage: English
+    Value: Agricultural / Hydroponics Farm (1300 cr + Organics/Food)
+- Text:
+    TargetLanguage: English
     Value: Cancel

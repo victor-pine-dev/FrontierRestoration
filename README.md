@@ -12,10 +12,10 @@ Zero SFSE / C++ dependencies—meaning it survives Starfield game updates cleanl
 - **Multi-Site Command Slate:** Automatically granted on load alongside 1 starter Relay. Check all restored sites across the galaxy, wire all pending credits remotely, order additional Relays, or deploy module bundles right at your feet.
 - **3-Stage Restoration Loop:**
   1. **Stage 1 — Claim & Clean Up:** Clears corpses, flips surviving turrets/robots to friendly, and locks in site security.
-  2. **Stage 2 — Facility Role & Yield Locker:** Specialize the site as a **Mining Operation** (Credits + Ore), **Salvage / Trade Depot** (Higher Credits + Meds/Ammo), or **Research Outpost** (Credits + Rare Components), and unlock pre-furnished module bundles.
-  3. **Stage 3 — Staff & Passive Operations:** Pick a faction flavor (**Independent Colonists**, **UC Security**, or **Freestar Deputies**), spawn Essential allied workers and guards who sandbox around your site, and start a 24-hour game-time production cycle.
+  2. **Stage 2 — Facility Role & Yield Locker:** Specialize the site as a **Mining Operation** (Credits + Ore), **Salvage / Trade Depot** (Higher Credits + Meds/Ammo), **Research Outpost** (Credits + Rare Components), or **Agricultural / Hydroponics Farm** (Credits + Organics/Water/Food), and unlock pre-furnished module bundles.
+  3. **Stage 3 — Staff & Passive Operations:** Pick a faction flavor (**Independent Colonists**, **UC Security**, **Freestar Deputies**, or **Homestead Farmers (L.I.S.T.)**), spawn Essential allied workers and guards who sandbox around your site, and start a 24-hour game-time production cycle.
 - **Hybrid Contractor Costs:** Pay full **Credits** (*Contractor Supply Drop*, zero material hauling) *or* discounted **Credits + Basic Materials** (Iron, Aluminum, Zero Wire) on every stage and module.
-- **Walk-and-Place Module Bundles:** Walk to any clear spot inside your reclaimed mine or station (within 60 m of the console), open the Command Slate, and spawn a neatly arranged, pre-furnished **Workshop Bay**, **Trade & Yield Hub**, **Crew Quarters**, or **Research / Med Bay** facing you—with free 1-click Pack Up & Reposition.
+- **Walk-and-Place Module Bundles:** Walk to any clear spot inside your reclaimed mine or station (within 60 m of the console), open the Command Slate, and spawn a neatly arranged, pre-furnished **Workshop Bay**, **Trade & Yield Hub**, **Crew Quarters**, **Research / Med Bay**, **Hydroponics Bay (Indoor)**, or **Outdoor Farm Plots & Greenhouse** facing you—with free 1-click Pack Up & Reposition.
 - **Toggleable Respawn Control:** Each site defaults to **Auto-Secure** (quietly suppresses cell-reset hostiles on arrival so your base stays peaceful) or can be switched to **Allow Raids** if you want defense fights alongside your hired guards.
 
 ---
@@ -31,6 +31,7 @@ FrontierRestoration/
 │   └── FrontierRestoration.esm/  # Spriggit YAML source for every Form, Menu, NPC, Quest & Property
 ├── scripts/
 │   ├── spriggit.sh               # One-command YAML <-> .esm serialize / build / deploy helper
+│   ├── compile_scripts.ps1       # Windows PowerShell helper to deploy & compile all .psc -> .pex
 │   ├── deploy_to_starfield.ps1   # Copies .psc files into Starfield\Data\Scripts\Source\
 │   └── Source/User/
 │       ├── FR_ManagerQuestScript.psc

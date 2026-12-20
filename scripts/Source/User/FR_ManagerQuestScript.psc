@@ -298,8 +298,8 @@ Function OpenModuleDeployPrompt(Actor akPlayer, FR_SiteConsoleScript akExplicitS
     EndIf
 
     Int bundleChoice = FR_Msg_DeployModule.Show()
-    If bundleChoice >= 0 && bundleChoice <= 3
-        ; Buttons 0..3 map to Bundle IDs 1..4
+    If bundleChoice >= 0 && bundleChoice <= 5
+        ; Buttons 0..5 map to Bundle IDs 1..6
         targetSite.DeployOrToggleModule(bundleChoice + 1, akPlayer)
     EndIf
 EndFunction

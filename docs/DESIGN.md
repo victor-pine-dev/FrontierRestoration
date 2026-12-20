@@ -65,6 +65,16 @@ Instead of hijacking Starfield's restricted vanilla Outpost Build Mode inside pr
 | `1` | Mining Operation | `1,200 cr` | `FR_Yield_Mining` (Ores / minerals leveled list) |
 | `2` | Salvage / Trade Depot | `1,800 cr` | `FR_Yield_Salvage` (Ammo / meds / salvage leveled list) |
 | `3` | Research Outpost | `1,400 cr` | `FR_Yield_Research` (Rare components / manufactured parts leveled list) |
+| `4` | Agricultural / Hydroponics Farm | `1,300 cr` | `FR_Yield_Farming` (Nutrient, Fiber, Structural, Membrane, Water, Bread & Chunks food) |
+
+### Staff Faction Flavors (Stage 3)
+
+| Flavor ID | Name | Worker / Guard NPCs |
+| :---: | :--- | :--- |
+| `1` | Independent Colonists | `FR_NPC_IndepWorker` / `FR_NPC_IndepGuard` |
+| `2` | UC Security | `FR_NPC_UCWorker` / `FR_NPC_UCGuard` |
+| `3` | Freestar Deputies | `FR_NPC_FSWorker` / `FR_NPC_FSGuard` |
+| `4` | Homestead Farmers (L.I.S.T.) | `FR_NPC_Farmer` / `FR_NPC_FarmGuard` |
 
 ---
 
@@ -78,3 +88,5 @@ Every bundle spawns facing the player (`anchor`) starting ~2.2 m ahead:
 | **2: Trade & Yield Hub** | `3,000 cr` | `1,200 cr` + 10 Fe / 10 Al / 6 ZW | Trade Kiosk `(-0.9, 2.6, 0, 180)`, Yield/Cargo Crate `(0.9, 2.6, 0, 180)`, Supply Crate `(2.1, 2.1, 0, -135)`, Work Light `(0.0, 2.0, 0, 0)` |
 | **3: Crew Quarters** | `2,500 cr` | `1,000 cr` + 10 Fe / 8 Al / 2 ZW | Bed 1 `(-1.8, 2.8, 0, 180)`, Bed 2 `(1.8, 2.8, 0, 180)`, Table `(0.0, 2.4, 0, 0)`, Chair 1 `(-0.8, 2.0, 0, 45)`, Chair 2 `(0.8, 2.0, 0, -45)`, Footlocker `(-1.8, 1.7, 0, 180)`, Work Light `(0.0, 1.8, 0, 0)` |
 | **4: Research & Med Bay** | `3,500 cr` | `1,500 cr` + 10 Fe / 12 Al / 8 ZW | Research Lab `(-1.0, 2.6, 0, 180)`, Pharmaceutical Lab `(1.0, 2.6, 0, 180)`, Med Crate `(2.2, 2.1, 0, -135)`, Work Light `(0.0, 2.0, 0, 0)` |
+| **5: Hydroponics Bay (Indoor)** | `3,000 cr` | `1,200 cr` + 10 Fe / 12 Al / 4 ZW | Hydro Tower `(-1.6, 2.7, 0, 180)`, Hydro Tower `(1.6, 2.7, 0, 180)`, Hydro Planter `(0.0, 2.8, 0, 180)`, Cooking Station `(-2.7, 2.0, 0, 135)`, Food Cooler `(2.6, 2.0, 0, -135)`, Hydro Bin `(0.0, 1.9, 0, 0)`, Work Light `(0.0, 2.2, 0, 0)` |
+| **6: Outdoor Farm Plots & Greenhouse** | `3,500 cr` | `1,500 cr` + 12 Fe / 14 Al / 4 ZW | Greenhouse Dome `(-2.2, 4.0, 0, 180)`, Greenhouse Pod `(2.2, 4.0, 0, 180)`, Crop Planter `(0.0, 2.8, 0, 0)`, Crop Planter `(0.0, 4.6, 0, 0)`, Water Tank `(3.5, 2.5, 0, -135)`, Irrigation Drone `(-3.2, 2.5, 0, 135)`, Food Cooler `(-1.6, 2.0, 0, 180)` |

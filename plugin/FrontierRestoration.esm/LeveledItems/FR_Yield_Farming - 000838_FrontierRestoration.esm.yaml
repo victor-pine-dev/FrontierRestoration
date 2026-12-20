@@ -1,0 +1,46 @@
+FormKey: 000838:FrontierRestoration.esm
+MajorRecordFlagsRaw: 32768
+EditorID: FR_Yield_Farming
+FormVersion: 582
+StarfieldMajorRecordFlags:
+- VisibleWhenDistant
+MaxCount: 0
+Flags:
+- UseAll
+Entries:
+- Level: 1
+  Unused: 19936
+  Reference: 0777FD:Starfield.esm
+  Count: 6
+- Level: 1
+  Unused: 19936
+  Reference: 0055AF:Starfield.esm
+  Count: 6
+- Level: 1
+  Unused: 19936
+  Reference: 0055B9:Starfield.esm
+  Count: 6
+- Level: 1
+  Unused: 19936
+  Reference: 0055B0:Starfield.esm
+  Count: 4
+- Level: 1
+  Unused: 19936
+  Reference: 005591:Starfield.esm
+  Count: 6
+- Level: 1
+  Unused: 19936
+  Reference: 2543B9:Starfield.esm
+  Count: 2
+- Level: 1
+  Unused: 19936
+  Reference: 206770:Starfield.esm
+  Count: 3
+- Level: 1
+  Unused: 19936
+  Reference: 206761:Starfield.esm
+  Count: 3
+Model:
+  LightLayer: 1
+MajorFlags:
+- UseAll

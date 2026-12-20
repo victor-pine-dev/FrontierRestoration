@@ -28,12 +28,15 @@ Group StaffTemplates
     ActorBase Property FR_NPC_UCGuard Auto Const
     ActorBase Property FR_NPC_FSWorker Auto Const
     ActorBase Property FR_NPC_FSGuard Auto Const
+    ActorBase Property FR_NPC_Farmer Auto Const
+    ActorBase Property FR_NPC_FarmGuard Auto Const
 EndGroup
 
 Group YieldLists
     Form Property FR_Yield_Mining Auto Const
     Form Property FR_Yield_Salvage Auto Const
     Form Property FR_Yield_Research Auto Const
+    Form Property FR_Yield_Farming Auto Const
 EndGroup
 
 Group Tuning
@@ -58,11 +61,15 @@ Bool bBoughtWorkshop = false
 Bool bBoughtTradeHub = false
 Bool bBoughtCrew = false
 Bool bBoughtResearch = false
+Bool bBoughtHydroponics = false
+Bool bBoughtOutdoorFarm = false
 
 ObjectReference[] WorkshopRefs
 ObjectReference[] TradeHubRefs
 ObjectReference[] CrewRefs
 ObjectReference[] ResearchRefs
+ObjectReference[] HydroponicsRefs
+ObjectReference[] OutdoorFarmRefs
 
 ; ============================================================================
 ; Lifecycle & Getters
@@ -95,6 +102,12 @@ Function EnsureArrays()
     If ResearchRefs == None
         ResearchRefs = new ObjectReference[0]
     EndIf
+    If HydroponicsRefs == None
+        HydroponicsRefs = new ObjectReference[0]
+    EndIf
+    If OutdoorFarmRefs == None
+        OutdoorFarmRefs = new ObjectReference[0]
+    EndIf
 EndFunction
 
 Int Function GetStage()
@@ -112,6 +125,8 @@ String Function GetRoleLabel()
         Return "Salvage/Trade"
     ElseIf SiteRole == 3
         Return "Research"
+    ElseIf SiteRole == 4
+        Return "Agri-Farm"
     EndIf
     Return "Unassigned"
 EndFunction
@@ -152,6 +167,8 @@ Event OnTimerGameTime(Int aiTimerID)
             cycleCredits = 1800
         ElseIf SiteRole == 3
             cycleCredits = 1400
+        ElseIf SiteRole == 4
+            cycleCredits = 1300
         EndIf
 
         PendingCredits += cycleCredits
@@ -223,7 +240,7 @@ Function HandleAdvanceStage(Actor akPlayer)
             Return
         EndIf
         Int roleChoice = FR_Msg_ChooseRole.Show()
-        If roleChoice < 0 || roleChoice > 2
+        If roleChoice < 0 || roleChoice > 3
             Return
         EndIf
 
@@ -240,7 +257,7 @@ Function HandleAdvanceStage(Actor akPlayer)
             Return
         EndIf
         Int facChoice = FR_Msg_ChooseFaction.Show()
-        If facChoice < 0 || facChoice > 2
+        If facChoice < 0 || facChoice > 3
             Return
         EndIf
 
@@ -288,6 +305,9 @@ Function SpawnInitialStaff()
     ElseIf FactionFlavor == 3
         workerBase = FR_NPC_FSWorker
         guardBase = FR_NPC_FSGuard
+    ElseIf FactionFlavor == 4
+        workerBase = FR_NPC_Farmer
+        guardBase = FR_NPC_FarmGuard
     EndIf
 
     SpawnStaffMember(workerBase, -1.5, 1.5)
@@ -343,6 +363,8 @@ Function CollectLocalYields(Actor akPlayer)
             yieldForm = FR_Yield_Salvage
         ElseIf SiteRole == 3
             yieldForm = FR_Yield_Research
+        ElseIf SiteRole == 4
+            yieldForm = FR_Yield_Farming
         EndIf
 
         If yieldForm != None
@@ -511,6 +533,8 @@ Function DeployOrToggleModule(Int aiBundleType, ObjectReference akAnchor)
     ElseIf aiBundleType == 4
         If ResearchRefs.Length > 0
             spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(HydroponicsRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(OutdoorFarmRefs, FR_ManagerQuest)
             Debug.Notification("Research & Med Bay packed up. Deploy again anywhere within 60m to reposition.")
             Return
         EndIf
@@ -522,6 +546,36 @@ Function DeployOrToggleModule(Int aiBundleType, ObjectReference akAnchor)
         EndIf
         ResearchRefs = spawner.SpawnBundle(4, akAnchor, FR_ManagerQuest)
         Debug.Notification("Research & Med Bay deployed!")
+
+    ElseIf aiBundleType == 5
+        If HydroponicsRefs.Length > 0
+            spawner.DespawnBundle(HydroponicsRefs, FR_ManagerQuest)
+            Debug.Notification("Hydroponics Bay packed up. Deploy again anywhere within 60m to reposition.")
+            Return
+        EndIf
+        If !bBoughtHydroponics
+            If !FR_ManagerQuest.TryPayHybridCost(3000, 1200, 10, 12, 4)
+                Return
+            EndIf
+            bBoughtHydroponics = true
+        EndIf
+        HydroponicsRefs = spawner.SpawnBundle(5, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Hydroponics Bay (Indoor) deployed!")
+
+    ElseIf aiBundleType == 6
+        If OutdoorFarmRefs.Length > 0
+            spawner.DespawnBundle(OutdoorFarmRefs, FR_ManagerQuest)
+            Debug.Notification("Outdoor Farm Plots & Greenhouse packed up. Deploy again anywhere within 60m to reposition.")
+            Return
+        EndIf
+        If !bBoughtOutdoorFarm
+            If !FR_ManagerQuest.TryPayHybridCost(3500, 1500, 12, 14, 4)
+                Return
+            EndIf
+            bBoughtOutdoorFarm = true
+        EndIf
+        OutdoorFarmRefs = spawner.SpawnBundle(6, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Outdoor Farm Plots & Greenhouse deployed!")
     EndIf
 EndFunction
 
@@ -549,6 +603,8 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
             spawner.DespawnBundle(TradeHubRefs, FR_ManagerQuest)
             spawner.DespawnBundle(CrewRefs, FR_ManagerQuest)
             spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(HydroponicsRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(OutdoorFarmRefs, FR_ManagerQuest)
         EndIf
     EndIf
 

@@ -20,4 +20,7 @@ MenuButtons:
     Value: Freestar Deputies
 - Text:
     TargetLanguage: English
+    Value: Homestead Farmers (L.I.S.T.)
+- Text:
+    TargetLanguage: English
     Value: Cancel

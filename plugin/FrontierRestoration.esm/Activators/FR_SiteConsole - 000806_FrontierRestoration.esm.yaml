@@ -42,6 +42,12 @@ VirtualMachineAdapter:
       Name: FR_NPC_FSGuard
       Object: 00081C:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_Farmer
+      Object: 000836:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_FarmGuard
+      Object: 000837:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_NPC_FSWorker
       Object: 00080C:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -59,6 +65,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Yield_Mining
       Object: 000823:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Yield_Farming
+      Object: 000838:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Yield_Research
       Object: 000825:FrontierRestoration.esm
