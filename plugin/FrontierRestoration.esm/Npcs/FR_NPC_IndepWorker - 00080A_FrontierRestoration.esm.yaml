@@ -1,0 +1,237 @@
+FormKey: 00080A:FrontierRestoration.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: FR_NPC_IndepWorker
+FormVersion: 582
+StarfieldMajorRecordFlags:
+- Compressed
+Flags:
+- Essential
+- Respawn
+Level:
+  MutagenObjectType: NpcLevel
+  Level: 1
+DispositionBase: 35
+UseTemplateActors: 32575
+Factions:
+- Faction: 000808:FrontierRestoration.esm
+Voice: 00002D:Starfield.esm
+DefaultTemplate: 255CFB:Starfield.esm
+TemplateActors:
+  TraitTemplate: 255CFB:Starfield.esm
+  StatsTemplate: 255CFB:Starfield.esm
+  FactionsTemplate: 255CFB:Starfield.esm
+  SpellListTemplate: 255CFB:Starfield.esm
+  AiDataTemplate: 255CFB:Starfield.esm
+  AiPackagesTemplate: 255CFB:Starfield.esm
+  InventoryTemplate: 017086:Starfield.esm
+  ScriptTemplate: 255CFB:Starfield.esm
+  DefPackListTemplate: 255CFB:Starfield.esm
+  AttackDataTemplate: 255CFB:Starfield.esm
+  KeywordsTemplate: 255CFB:Starfield.esm
+  Unknown1: 255CFB:Starfield.esm
+  Unknown2: 255CFB:Starfield.esm
+Race: 00347D:Starfield.esm
+CombatOverridePackageList: 0102ED:Starfield.esm
+Properties:
+- ActorValue: 0002C2:Starfield.esm
+- ActorValue: 0002C3:Starfield.esm
+  Value: 5
+- ActorValue: 0002C4:Starfield.esm
+- ActorValue: 0002C5:Starfield.esm
+  Value: 5
+- ActorValue: 0002C6:Starfield.esm
+- ActorValue: 0002C7:Starfield.esm
+  Value: 5
+- ActorValue: 0002C8:Starfield.esm
+- ActorValue: 0002D4:Starfield.esm
+  Value: 50
+- ActorValue: 0002D5:Starfield.esm
+  Value: 50
+- ActorValue: 0002DA:Starfield.esm
+  Value: 100
+- ActorValue: 0002CC:Starfield.esm
+  Value: 15
+- ActorValue: 0002CD:Starfield.esm
+  Value: 45
+ForcedLocations:
+- 18DD98:Starfield.esm
+EnergyLevel: 50
+Responsibility: NoCrime
+Assistance: HelpsAllies
+Packages:
+- 052E92:Starfield.esm
+- 0A6965:Starfield.esm
+- 136DAE:Starfield.esm
+- 07919F:Starfield.esm
+- 203BE2:Starfield.esm
+Class: 010B2F:Starfield.esm
+Name:
+  TargetLanguage: English
+  Value: Frontier Miner
+ShortName:
+  TargetLanguage: English
+  Value: Miner
+CalculatedHealth: 20
+CalculatedActionPoints: 50
+GearedUpWeapons: 1
+Unused: 43
+HeadParts:
+- 253FA5:Starfield.esm
+- 253FA3:Starfield.esm
+- 1227D9:Starfield.esm
+- 3A681B:Starfield.esm
+- 256F62:Starfield.esm
+- 062F07:Starfield.esm
+- 24A03D:Starfield.esm
+- 3BE58D:Starfield.esm
+- 24A023:Starfield.esm
+- 24A022:Starfield.esm
+- 064D88:Starfield.esm
+CombatStyle: 2C5F7D:Starfield.esm
+NAM5: 0xFF00
+HeightMin: 1
+HeightMax: 1
+Weight:
+  Thin: 0.27
+  Muscular: 0.2
+SpaceOutfit: 0F1CFB:Starfield.esm
+DefaultPackageList: 2C55CA:Starfield.esm
+Tints:
+- TintType: SimpleGroup
+  TintGroup: Dermaesthetic
+  TintName: African_Female_yo1_Sk1
+  TintTexture: textures/actors/human/faces/chargen/postblenddetails/dermaesthetic/female_af_yo1_sk1_derm_color.dds
+  TintColor: '#00000000'
+  TintIntensity: 64
+FaceDialPositions:
+- Index: 29
+  Position: -0.39
+- Index: 71
+  Position: 0.01
+- Index: 58
+  Position: -0.34
+- Index: 39
+  Position: 0.1
+- Index: 31
+  Position: 0.25
+- Index: 37
+  Position: -0.34
+- Index: 88
+  Position: -0.59
+- Index: 78
+  Position: 0.41
+- Index: 69
+  Position: 0.14
+- Index: 35
+  Position: 0.22
+- Index: 67
+  Position: -0.64
+- Index: 65
+  Position: -0.23
+- Index: 60
+  Position: -0.49
+- Index: 27
+  Position: 0.68
+- Index: 70
+  Position: -0.41
+- Index: 28
+  Position: 0.3
+- Index: 89
+  Position: 0.22
+- Index: 36
+  Position: 0.3
+- Index: 79
+  Position: 0.28
+- Index: 24
+  Position: -0.09
+- Index: 63
+  Position: -0.31
+- Index: 73
+  Position: -0.67
+- Index: 86
+  Position: -0.42
+- Index: 54
+  Position: 0.43
+- Index: 75
+  Position: 0.41
+- Index: 64
+  Position: -0.41
+- Index: 32
+  Position: -0.67
+- Index: 74
+  Position: -0.88
+FaceMorphs:
+- Index: 42
+  MorphGroups:
+  - MorphGroup: Mouth
+    BlendIntensity: 0.6
+- Index: 14
+  MorphGroups:
+  - MorphGroup: Ears
+    BlendIntensity: 0.15464789
+- Index: 1
+  MorphGroups:
+  - MorphGroup: Cheeks
+    BlendIntensity: 0.46
+  - MorphGroup: Chin
+    BlendIntensity: 0.01
+  - MorphGroup: Ears
+    BlendIntensity: 0.56
+  - MorphGroup: Eyes
+    BlendIntensity: 1
+  - MorphGroup: Jaw
+    BlendIntensity: 1
+  - MorphGroup: Mouth
+    BlendIntensity: 0.25113925
+  - MorphGroup: Nose
+    BlendIntensity: 0.58
+- Index: 44
+  MorphGroups:
+  - MorphGroup: Cheeks
+    BlendIntensity: 0.42
+  - MorphGroup: Chin
+    BlendIntensity: 0.71
+  - MorphGroup: Forehead
+    BlendIntensity: 0.49
+  - MorphGroup: Mouth
+    BlendIntensity: 0.06886076
+- Index: 46
+  MorphGroups:
+  - MorphGroup: Nose
+    BlendIntensity: 0.28
+MorphBlends:
+- BlendName: male_af_md1_Eyes
+  Intensity: 0.61
+- BlendName: male_af_yo1_Mouth
+  Intensity: 0.6
+- BlendName: male_as_md1_Cheeks
+  Intensity: 0.15681818
+- BlendName: male_as_md1_Ears
+  Intensity: 0.56
+- BlendName: male_as_md1_Jaw
+  Intensity: 1
+- BlendName: male_as_md1_Mouth
+  Intensity: 0.25113925
+- BlendName: male_as_md1_Nose
+  Intensity: 0.58
+- BlendName: male_as_ol1_Cheeks
+  Intensity: 0.7
+- BlendName: male_as_ol1_Chin
+  Intensity: 0.83
+- BlendName: male_as_ol1_Forehead
+  Intensity: 0.49
+- BlendName: male_as_ol1_Mouth
+  Intensity: 0.06886076
+- BlendName: male_as_yo1_Nose
+  Intensity: 0.28
+- BlendName: male_eu_ol1_Ears
+  Intensity: 0.15464789
+SkinToneIndex: 3
+HairColor: DirtyBlonde
+FacialHairColor: Black
+EyeColor: Red
+Pronoun: Unspecified
+ONA2: 0x0D000000FF000034420000344200000000
+MajorFlags:
+- 0x40000

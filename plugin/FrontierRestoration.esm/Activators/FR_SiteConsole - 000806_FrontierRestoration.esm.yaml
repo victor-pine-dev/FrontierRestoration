@@ -1,0 +1,92 @@
+FormKey: 000806:FrontierRestoration.esm
+EditorID: FR_SiteConsole
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: FR_SiteConsoleScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeCreature
+      Object: 1469CF:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeNPC
+      Object: 013794:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeRobot
+      Object: 2702C9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeTurret
+      Object: 3C3672:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_DefaultYieldLocker
+      Object: 0E6A3F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_ManagerQuest
+      Object: 000835:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ChooseFaction
+      Object: 00082C:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ChooseRole
+      Object: 00082B:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ConfirmDismantle
+      Object: 00082E:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ConsoleMain
+      Object: 00082A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_Security
+      Object: 00082D:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_FSGuard
+      Object: 00081C:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_FSWorker
+      Object: 00080C:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_IndepGuard
+      Object: 00080B:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_IndepWorker
+      Object: 00080A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_UCGuard
+      Object: 00080F:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_NPC_UCWorker
+      Object: 00081A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Yield_Mining
+      Object: 000823:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Yield_Research
+      Object: 000825:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Yield_Salvage
+      Object: 00081D:FrontierRestoration.esm
+Components:
+- MutagenObjectType: AnimationGraphComponent
+  ANAM: AnimTextData\Tables\Graphs\HybridStateGraph01.agx
+  BNAM: setdressing\kiosks\kioskgeninfo_terminal01a\characterassets\skeleton.rig
+  CNAM: setdressing\kiosks\kioskgeninfo_terminal01a\animations
+- MutagenObjectType: EffectSequenceComponent
+  REFL: 0x4245544808000000040000000900000053545254A400000042475345666665637453657175656E6365466F726D436F6D706F6E656E740075704D61700045666665637453657175656E63654D61700053657175656E6365730070506172656E74466F726D0045666665637453657175656E63654D61704D657461646174610054696D656C696E65537461727454696D650054696D656C696E65556E697473506572506978656C004D61704D65746164617461004D6574616461746100545950450400000003000000434C41533C0000002500000000000000000004003700000004FFFFFF080030004100000005FFFFFF480008008F0000004D000000500008009B00000004FFFFFF58005800434C4153180000000000000000000000000001001F00000005FFFFFF48000800434C4153240000004D00000000000000000002006700000011FFFFFF000004007900000011FFFFFF040004004F424A541800000000000000250000000DFFFFFFC2FD0F00000000000000803F4D4150430C00000001FFFFFF01FFFFFF000000004D4150430C00000001FFFFFF01FFFFFF00000000
+Name:
+  TargetLanguage: English
+  Value: Restoration Console
+Model:
+  File: SetDressing\Kiosks\kioskgeninfo_terminal01a\KioskGenInfo_Terminal01A.nif
+  MaterialSwaps:
+  - 1563C4:Starfield.esm
+  LightLayer: 1
+  Flags:
+  - HasFirstPersonModel
+Keywords:
+- 02B35E:Starfield.esm
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Manage Facility
+Flags: []
+ActivationAngle: 360

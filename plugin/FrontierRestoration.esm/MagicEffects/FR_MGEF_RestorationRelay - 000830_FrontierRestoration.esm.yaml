@@ -1,0 +1,45 @@
+FormKey: 000830:FrontierRestoration.esm
+EditorID: FR_MGEF_RestorationRelay
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: FR_RelayEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeCreature
+      Object: 1469CF:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeNPC
+      Object: 013794:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeRobot
+      Object: 2702C9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeTurret
+      Object: 3C3672:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_ManagerQuest
+      Object: 000835:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_RestorationRelay
+      Object: 000831:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_SiteConsole
+      Object: 000806:FrontierRestoration.esm
+Name:
+  TargetLanguage: English
+  Value: Deploy Restoration Console
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+Flags:
+- NoHitEvent
+- HideInUI
+Unknown: 0x00000000000000000000000000000000000000000000
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

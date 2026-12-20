@@ -16,3 +16,6 @@ Backup/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Local tools & backups
+.tools/

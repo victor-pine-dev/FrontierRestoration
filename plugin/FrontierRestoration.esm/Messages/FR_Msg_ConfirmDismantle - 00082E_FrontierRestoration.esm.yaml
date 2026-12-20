@@ -1,0 +1,17 @@
+FormKey: 00082E:FrontierRestoration.esm
+EditorID: FR_Msg_ConfirmDismantle
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Dismantle this site? All spawned modules and staff will be packed up and your Restoration Relay refunded.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Confirm Dismantle
+- Text:
+    TargetLanguage: English
+    Value: Cancel

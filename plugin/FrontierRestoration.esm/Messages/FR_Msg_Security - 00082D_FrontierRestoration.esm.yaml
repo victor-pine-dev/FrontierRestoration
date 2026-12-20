@@ -1,0 +1,20 @@
+FormKey: 00082D:FrontierRestoration.esm
+EditorID: FR_Msg_Security
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Security Mode (0 = Auto-Secure, 1 = Allow Raids): %.0f'
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Toggle Auto-Secure / Allow Raid
+- Text:
+    TargetLanguage: English
+    Value: Run Cleanup & Hack Turrets/Bots Now
+- Text:
+    TargetLanguage: English
+    Value: Back

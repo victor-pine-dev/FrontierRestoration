@@ -1,0 +1,23 @@
+FormKey: 00082B:FrontierRestoration.esm
+EditorID: FR_Msg_ChooseRole
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: "Choose this facility's operational role:"
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Mining Operation (1200 cr + Ore)
+- Text:
+    TargetLanguage: English
+    Value: Salvage / Trade Depot (1800 cr + Meds/Ammo)
+- Text:
+    TargetLanguage: English
+    Value: Research Outpost (1400 cr + Components)
+- Text:
+    TargetLanguage: English
+    Value: Cancel

@@ -1,0 +1,16 @@
+FormKey: 000808:FrontierRestoration.esm
+EditorID: FR_AllyFaction
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Frontier Restoration Staff
+Relations:
+- Target: 01C21C:Starfield.esm
+  Reaction: Ally
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorValues:
+  EndHour: 24
+  BuysStolenItems: True
+  BuysNonStolenItems: True

@@ -1,0 +1,18 @@
+FormKey: 000834:FrontierRestoration.esm
+EditorID: FR_COBJ_RestorationRelay
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Deploy in a cleared mine, outpost, or station to restore order.
+WorkbenchKeyword: 0AA209:Starfield.esm
+ConstructableComponents:
+- Component: 00556E:Starfield.esm
+  RequiredCount: 4
+- Component: 00557D:Starfield.esm
+  RequiredCount: 4
+- Component: 246B65:Starfield.esm
+  RequiredCount: 2
+CreatedObject: 000831:FrontierRestoration.esm
+AmountProduced: 1
+LearnMethod: DefaultOrConditions
+Flags: []

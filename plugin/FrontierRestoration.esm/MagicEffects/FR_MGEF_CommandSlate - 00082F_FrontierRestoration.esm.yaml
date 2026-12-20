@@ -1,0 +1,30 @@
+FormKey: 00082F:FrontierRestoration.esm
+EditorID: FR_MGEF_CommandSlate
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: FR_CommandSlateEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_CommandSlate
+      Object: 000828:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_ManagerQuest
+      Object: 000835:FrontierRestoration.esm
+Name:
+  TargetLanguage: English
+  Value: Open Frontier Command Slate
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+Flags:
+- NoHitEvent
+- HideInUI
+Unknown: 0x00000000000000000000000000000000000000000000
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

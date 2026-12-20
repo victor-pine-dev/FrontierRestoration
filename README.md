@@ -27,7 +27,10 @@ FrontierRestoration/
 ├── docs/
 │   ├── DESIGN.md                 # Architecture, cost tables, module layouts, CE2 rules
 │   └── CREATION_KIT_GUIDE.md     # Step-by-step Windows Creation Kit wiring & testing guide
+├── plugin/
+│   └── FrontierRestoration.esm/  # Spriggit YAML source for every Form, Menu, NPC, Quest & Property
 ├── scripts/
+│   ├── spriggit.sh               # One-command YAML <-> .esm serialize / build / deploy helper
 │   ├── deploy_to_starfield.ps1   # Copies .psc files into Starfield\Data\Scripts\Source\
 │   └── Source/User/
 │       ├── FR_ManagerQuestScript.psc
@@ -39,6 +42,22 @@ FrontierRestoration/
 ├── LICENSE
 └── README.md
 ```
+
+---
+
+## Spriggit Workflow (Edit Plugin as YAML — No CK Clicking!)
+
+All records inside `FrontierRestoration.esm` are tracked as human-readable YAML under `plugin/FrontierRestoration.esm/` via **Spriggit** (`0.41.0` + `Spriggit.Yaml.Starfield`).
+
+```bash
+# After editing YAML files under plugin/FrontierRestoration.esm/ -> rebuild & deploy .esm
+./scripts/spriggit.sh build
+
+# After making visual/3D edits in Creation Kit -> sync binary .esm back to YAML
+./scripts/spriggit.sh serialize
+```
+
+*(Override `STARFIELD_DATA` if your Starfield `Data/` folder is elsewhere. `.tools/` holds the local Spriggit CLI and backups and is gitignored.)*
 
 ---
 

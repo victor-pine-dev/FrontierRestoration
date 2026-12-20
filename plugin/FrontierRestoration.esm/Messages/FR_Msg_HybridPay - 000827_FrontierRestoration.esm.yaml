@@ -1,0 +1,20 @@
+FormKey: 000827:FrontierRestoration.esm
+EditorID: FR_Msg_HybridPay
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Contractor Cost: %.0f Credits (Supply Drop) OR %.0f Credits + %.0f Iron, %.0f Aluminum, %.0f Zero Wire.'
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Pay Full Credits (Contractor Drop)
+- Text:
+    TargetLanguage: English
+    Value: Pay Discount Credits + Materials
+- Text:
+    TargetLanguage: English
+    Value: Cancel

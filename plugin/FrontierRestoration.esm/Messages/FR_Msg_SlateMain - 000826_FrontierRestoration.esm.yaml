@@ -1,0 +1,26 @@
+FormKey: 000826:FrontierRestoration.esm
+EditorID: FR_Msg_SlateMain
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Frontier Command Slate - Active Sites: %.0f'
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Site Status Report
+- Text:
+    TargetLanguage: English
+    Value: Wire All Pending Credits
+- Text:
+    TargetLanguage: English
+    Value: Deploy / Move Module Bundle Here
+- Text:
+    TargetLanguage: English
+    Value: Order Restoration Relay
+- Text:
+    TargetLanguage: English
+    Value: Close

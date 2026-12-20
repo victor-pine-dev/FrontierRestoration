@@ -1,0 +1,30 @@
+FormKey: 000825:FrontierRestoration.esm
+MajorRecordFlagsRaw: 32768
+EditorID: FR_Yield_Research
+FormVersion: 582
+StarfieldMajorRecordFlags:
+- VisibleWhenDistant
+MaxCount: 0
+Flags:
+- UseAll
+Entries:
+- Level: 1
+  Unused: 19936
+  Reference: 246B6A:Starfield.esm
+  Count: 4
+- Level: 1
+  Unused: 19936
+  Reference: 246B6D:Starfield.esm
+  Count: 3
+- Level: 1
+  Unused: 19936
+  Reference: 246B65:Starfield.esm
+  Count: 4
+- Level: 1
+  Unused: 19936
+  Reference: 246B7C:Starfield.esm
+  Count: 2
+Model:
+  LightLayer: 1
+MajorFlags:
+- UseAll

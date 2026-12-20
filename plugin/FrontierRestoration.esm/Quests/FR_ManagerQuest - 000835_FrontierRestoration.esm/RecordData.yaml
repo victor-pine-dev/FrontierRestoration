@@ -1,0 +1,143 @@
+FormKey: 000835:FrontierRestoration.esm
+EditorID: FR_ManagerQuest
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: FR_ManagerQuestScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Credits001
+      Object: 00000F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Alias_Consoles
+      Object: 000835:FrontierRestoration.esm
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Alias_Modules
+      Object: 000835:FrontierRestoration.esm
+      Alias: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Alias_Staff
+      Object: 000835:FrontierRestoration.esm
+      Alias: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_AllyFaction
+      Object: 000808:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_CommandSlate
+      Object: 000828:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_LinkSiteHome
+      Object: 000807:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_DeployModule
+      Object: 000824:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_HybridPay
+      Object: 000827:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_OrderRelay
+      Object: 000829:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_SlateMain
+      Object: 000826:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_RestorationRelay
+      Object: 000831:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MatAluminum
+      Object: 00557D:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MatIron
+      Object: 00556E:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MatZeroWire
+      Object: 246B65:Starfield.esm
+  - Name: FR_ModuleSpawnerScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_Bed
+      Object: 1E2800:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_Chair
+      Object: 1EA29D:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_IndustrialBench
+      Object: 1F50AD:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_MedCrate
+      Object: 278F77:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_PharmaLab
+      Object: 2B6A61:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_ResearchLab
+      Object: 01A21B:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_SpacesuitBench
+      Object: 2B6A62:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_SupplyCrate
+      Object: 34CCBE:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_Table
+      Object: 20FFB7:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_TradeKiosk
+      Object: 1150B3:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_WeaponBench
+      Object: 2B6A63:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_YieldLocker
+      Object: 34CCBE:Starfield.esm
+  Versioning:
+  - Break0
+  ExtraBindDataVersion: 0
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  - RunOnce
+  Unused: 0x000000
+UnusedConditions: []
+Aliases:
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 1
+    ReferenceAlias:
+      ID: 1
+      Name: FR_Alias_Consoles
+      Flags:
+      - Optional
+      - AllowReuseInQuest
+      ALFG: 0
+      VoiceTypes: Null
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 2
+    ReferenceAlias:
+      ID: 2
+      Name: FR_Alias_Modules
+      Flags:
+      - Optional
+      - AllowReuseInQuest
+      ALFG: 0
+      VoiceTypes: Null
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 3
+    ALAM: 0
+    ReferenceAlias:
+      ID: 3
+      Name: FR_Alias_Staff
+      Flags:
+      - Optional
+      - AllowReuseInQuest
+      - Essential
+      ALFG: 0
+      PackageData:
+      - 000809:FrontierRestoration.esm
+      VoiceTypes: Null

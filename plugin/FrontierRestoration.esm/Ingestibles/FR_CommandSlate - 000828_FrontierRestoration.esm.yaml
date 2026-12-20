@@ -1,0 +1,39 @@
+FormKey: 000828:FrontierRestoration.esm
+EditorID: FR_CommandSlate
+FormVersion: 582
+Transforms:
+  InventoryIcon: 02FD76:Starfield.esm
+  Inventory: 2F1453:Starfield.esm
+  Workbench: 08CB1D:Starfield.esm
+Name:
+  TargetLanguage: English
+  Value: Frontier Command Slate
+Keywords:
+- 2C1C7A:Starfield.esm
+- 2CF291:Starfield.esm
+- 2AC984:Starfield.esm
+- 25386E:Starfield.esm
+Model:
+  File: Items\MedStim01.nif
+  LightLayer: 1
+PickupSound:
+  Start: 10c3449f-c839-eda7-bff8-a0f047b771ba
+DropdownSound:
+  Start: 64d54583-b342-d93d-3ed7-31a7b7ecb5a8
+Description:
+  TargetLanguage: English
+  Value: ''
+Weight: 0.1
+Flags:
+- NoAutoCalc
+ConsumeSound:
+  Start: 0a4d489a-e280-64f8-fb68-8e1e1417bcb6
+AddictionName:
+  TargetLanguage: English
+  Value: ''
+Effects:
+- BaseEffect: 00082F:FrontierRestoration.esm
+  Data:
+    Duration: 1
+  EFIF: 0
+  MUID: 1

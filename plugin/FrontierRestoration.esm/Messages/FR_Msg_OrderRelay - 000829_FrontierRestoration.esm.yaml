@@ -1,0 +1,17 @@
+FormKey: 000829:FrontierRestoration.esm
+EditorID: FR_Msg_OrderRelay
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Order a new Restoration Relay for %.0f Credits?
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Order Real
+- Text:
+    TargetLanguage: English
+    Value: Cancel

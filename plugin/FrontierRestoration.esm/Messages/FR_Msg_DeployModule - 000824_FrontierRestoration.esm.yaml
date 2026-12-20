@@ -1,0 +1,26 @@
+FormKey: 000824:FrontierRestoration.esm
+EditorID: FR_Msg_DeployModule
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Select a Module Bundle to deploy facing you (or Pack Up an existing bundle).
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Workshop Bay
+- Text:
+    TargetLanguage: English
+    Value: Trade & Yield Hub
+- Text:
+    TargetLanguage: English
+    Value: Crew Quarters
+- Text:
+    TargetLanguage: English
+    Value: Research & Med Bay
+- Text:
+    TargetLanguage: English
+    Value: Cancel
