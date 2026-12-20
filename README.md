@@ -50,8 +50,19 @@ FrontierRestoration/
 
 All records inside `FrontierRestoration.esm` are tracked as human-readable YAML under `plugin/FrontierRestoration.esm/` via **Spriggit** (`0.41.0` + `Spriggit.Yaml.Starfield`).
 
+```powershell
+# Windows PowerShell — 1-command YAML -> .esm + Papyrus compile + deploy
+.\scripts\spriggit.ps1 deploy
+
+# Rebuild & deploy .esm only (add -Compile to also recompile .psc -> .pex)
+.\scripts\spriggit.ps1 build
+
+# After making visual/3D edits in Creation Kit -> sync binary .esm back to YAML
+.\scripts\spriggit.ps1 serialize
+```
+
 ```bash
-# After editing YAML files under plugin/FrontierRestoration.esm/ -> rebuild & deploy .esm
+# WSL / Linux — After editing YAML files under plugin/FrontierRestoration.esm/ -> rebuild & deploy .esm
 ./scripts/spriggit.sh build
 
 # After making visual/3D edits in Creation Kit -> sync binary .esm back to YAML
