@@ -30,6 +30,9 @@ VirtualMachineAdapter:
       Name: FR_LinkSiteHome
       Object: 000807:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_AssignStaff
+      Object: 00083D:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_DeployModule
       Object: 000824:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty

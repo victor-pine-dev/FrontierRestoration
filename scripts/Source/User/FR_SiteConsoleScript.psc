@@ -4,6 +4,7 @@ ScriptName FR_SiteConsoleScript Extends ObjectReference
 Group CoreLinks
     FR_ManagerQuestScript Property FR_ManagerQuest Auto Const
     Form Property FR_DefaultYieldLocker Auto Const
+    Form Property FR_WorkZoneMarkerForm Auto Const
 EndGroup
 
 Group Menus
@@ -60,6 +61,7 @@ Int PendingCredits = 0
 Int PendingSupplyCycles = 0
 
 ObjectReference YieldLockerRef
+ObjectReference WorkZoneMarkerRef
 ObjectReference[] StaffRefs
 
 Bool bBoughtWorkshop = false
@@ -193,6 +195,9 @@ Event OnActivate(ObjectReference akActionRef)
     EndIf
 
     EnsureArrays()
+    If FR_ManagerQuest != None
+        FR_ManagerQuest.SetLastActiveSite(Self)
+    EndIf
     MenuBusy = true
 
     Bool keepOpen = true
@@ -507,6 +512,85 @@ Function RelocateConsoleToPlayer(Actor akPlayer)
     Debug.Notification(SiteName + " console moved to your location! Use Move / Level Console to fine-tune height.")
 EndFunction
 
+Function AssignStaffZone(Actor akAnchor, Bool abIncludeGuards)
+    EnsureArrays()
+    If akAnchor == None || StaffRefs.Length == 0
+        Debug.Notification("No staff hired yet at " + SiteName + ".")
+        Return
+    EndIf
+
+    If WorkZoneMarkerRef == None && FR_WorkZoneMarkerForm != None
+        WorkZoneMarkerRef = akAnchor.PlaceAtMe(FR_WorkZoneMarkerForm, 1, true, false, false)
+        If WorkZoneMarkerRef != None && FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.AddRef(WorkZoneMarkerRef)
+        EndIf
+    EndIf
+
+    If WorkZoneMarkerRef != None
+        WorkZoneMarkerRef.MoveTo(akAnchor, 0.0, 0.0, 0.0, false)
+        WorkZoneMarkerRef.SetAngle(0.0, 0.0, akAnchor.GetAngleZ())
+    EndIf
+
+    ObjectReference zoneAnchor = WorkZoneMarkerRef
+    If zoneAnchor == None
+        zoneAnchor = akAnchor
+    EndIf
+
+    Int i = 0
+    While i < StaffRefs.Length
+        Actor staff = StaffRefs[i] as Actor
+        If staff != None
+            If abIncludeGuards || i < 2
+                If FR_ManagerQuest != None && FR_ManagerQuest.FR_LinkSiteHome != None
+                    staff.SetLinkedRef(zoneAnchor, FR_ManagerQuest.FR_LinkSiteHome)
+                EndIf
+                Float ox = -0.9
+                Float oy = 0.9
+                If i == 1
+                    ox = 0.9
+                    oy = 0.9
+                ElseIf i == 2
+                    ox = -1.1
+                    oy = -0.9
+                ElseIf i == 3
+                    ox = 1.1
+                    oy = -0.9
+                ElseIf i > 3
+                    ox = ((i - 3) as Float) * 0.8
+                    oy = -1.2
+                EndIf
+                staff.MoveTo(zoneAnchor, ox, oy, 0.1, false)
+                staff.EvaluatePackage()
+            Else
+                If FR_ManagerQuest != None && FR_ManagerQuest.FR_LinkSiteHome != None
+                    staff.SetLinkedRef(Self, FR_ManagerQuest.FR_LinkSiteHome)
+                EndIf
+                staff.EvaluatePackage()
+            EndIf
+        EndIf
+        i += 1
+    EndWhile
+
+    If abIncludeGuards
+        Debug.Notification(SiteName + ": All staff moved into this building/zone!")
+    Else
+        Debug.Notification(SiteName + ": Workers moved into this building/zone! Guards remain at the console.")
+    EndIf
+EndFunction
+
+Function ResetStaffToConsole()
+    If WorkZoneMarkerRef != None
+        If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(WorkZoneMarkerRef)
+        EndIf
+        WorkZoneMarkerRef.DisableNoWait(false)
+        WorkZoneMarkerRef.Delete()
+        WorkZoneMarkerRef = None
+    EndIf
+
+    RecallStaffToConsole()
+EndFunction
+
 Function RecallStaffToConsole()
     EnsureArrays()
     Int i = 0
@@ -514,6 +598,9 @@ Function RecallStaffToConsole()
     While i < StaffRefs.Length
         Actor staff = StaffRefs[i] as Actor
         If staff != None
+            If FR_ManagerQuest != None && FR_ManagerQuest.FR_LinkSiteHome != None
+                staff.SetLinkedRef(Self, FR_ManagerQuest.FR_LinkSiteHome)
+            EndIf
             Float ox = -1.5
             Float oy = 1.5
             If i == 1
@@ -853,6 +940,15 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
         YieldLockerRef.DisableNoWait(false)
         YieldLockerRef.Delete()
         YieldLockerRef = None
+    EndIf
+
+    If WorkZoneMarkerRef != None
+        If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(WorkZoneMarkerRef)
+        EndIf
+        WorkZoneMarkerRef.DisableNoWait(false)
+        WorkZoneMarkerRef.Delete()
+        WorkZoneMarkerRef = None
     EndIf
 
     Int i = 0

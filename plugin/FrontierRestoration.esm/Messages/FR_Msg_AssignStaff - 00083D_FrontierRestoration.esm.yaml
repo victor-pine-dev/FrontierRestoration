@@ -1,0 +1,25 @@
+FormKey: 00083D:FrontierRestoration.esm
+EditorID: FR_Msg_AssignStaff
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Assign Staff Work Zone
+    Stand inside any building or work area to station your staff there (works past airlocks & doors).
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Move 2 Workers Here (Keep Guards at Console)
+- Text:
+    TargetLanguage: English
+    Value: Move All 4 Staff Here (Workers + Guards)
+- Text:
+    TargetLanguage: English
+    Value: Reset All Staff Back to Console
+- Text:
+    TargetLanguage: English
+    Value: Cancel

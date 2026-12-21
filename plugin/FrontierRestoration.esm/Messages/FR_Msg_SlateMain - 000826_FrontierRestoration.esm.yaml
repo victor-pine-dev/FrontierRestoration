@@ -23,6 +23,9 @@ MenuButtons:
     Value: Move Nearest Console Here
 - Text:
     TargetLanguage: English
+    Value: Assign Staff Here (Inside Building / Work Zone)
+- Text:
+    TargetLanguage: English
     Value: Order Restoration Relay
 - Text:
     TargetLanguage: English

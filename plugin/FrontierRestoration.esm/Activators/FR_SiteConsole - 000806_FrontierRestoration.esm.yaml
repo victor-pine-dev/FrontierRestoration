@@ -78,6 +78,9 @@ VirtualMachineAdapter:
       Name: FR_NPC_UCWorker
       Object: 00081A:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_WorkZoneMarkerForm
+      Object: 000034:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Yield_Mining
       Object: 000823:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty

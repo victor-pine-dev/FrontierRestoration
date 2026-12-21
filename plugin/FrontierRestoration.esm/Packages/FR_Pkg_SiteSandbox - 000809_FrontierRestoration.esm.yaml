@@ -2,7 +2,7 @@ FormKey: 000809:FrontierRestoration.esm
 EditorID: FR_Pkg_SiteSandbox
 FormVersion: 582
 Type: Package
-PreferredSpeed: Run
+PreferredSpeed: Walk
 Unknown: 74
 InterruptFlags:
 - HellosToPlayer
@@ -35,10 +35,11 @@ Data:
       Target:
         MutagenObjectType: LocationKeyword
         Link: 000807:FrontierRestoration.esm
-      Radius: 1103626240
+      Radius: 1112014848
 - Key: 12
   Value:
     MutagenObjectType: PackageDataBool
+    Data: True
 - Key: 5
   Value:
     MutagenObjectType: PackageDataBool
@@ -73,7 +74,7 @@ Data:
 - Key: 18
   Value:
     MutagenObjectType: PackageDataFloat
-    Data: 50
+    Data: 80
 - Key: 20
   Value:
     MutagenObjectType: PackageDataBool
@@ -88,7 +89,7 @@ Data:
 - Key: 26
   Value:
     MutagenObjectType: PackageDataFloat
-    Data: 2
+    Data: 15
 PackageGroup: SandboxInteriorUnlockDoors
 OnBegin:
   Topics:

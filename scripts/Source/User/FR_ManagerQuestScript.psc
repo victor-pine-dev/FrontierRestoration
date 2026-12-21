@@ -19,6 +19,7 @@ Group Messages
     Message Property FR_Msg_SlateMain Auto Const
     Message Property FR_Msg_HybridPay Auto Const
     Message Property FR_Msg_DeployModule Auto Const
+    Message Property FR_Msg_AssignStaff Auto Const
     Message Property FR_Msg_OrderRelay Auto Const
 EndGroup
 
@@ -30,6 +31,13 @@ EndGroup
 Bool bStarterKitGranted = false
 Int NextSiteNumber = 0
 FR_SiteConsoleScript[] ActiveSites
+FR_SiteConsoleScript LastActiveSite
+
+Function SetLastActiveSite(FR_SiteConsoleScript akSite)
+    If akSite != None
+        LastActiveSite = akSite
+    EndIf
+EndFunction
 
 Int Function AllocateSiteNumber()
     NextSiteNumber += 1
@@ -100,6 +108,8 @@ Function RegisterSite(FR_SiteConsoleScript akSite)
     If FR_Alias_Consoles != None
         FR_Alias_Consoles.AddRef(akSite)
     EndIf
+
+    LastActiveSite = akSite
 EndFunction
 
 Function UnregisterSite(FR_SiteConsoleScript akSite)
@@ -234,6 +244,9 @@ Function OpenCommandSlateMenu(Actor akPlayer)
             MoveNearestConsoleHere(akPlayer)
             keepOpen = false
         ElseIf choice == 4
+            AssignStaffWorkZonePrompt(akPlayer)
+            keepOpen = false
+        ElseIf choice == 5
             OrderRelayPrompt(akPlayer)
         Else
             keepOpen = false
@@ -314,6 +327,40 @@ Function MoveNearestConsoleHere(Actor akPlayer)
         Return
     EndIf
     targetSite.RelocateConsoleToPlayer(akPlayer)
+EndFunction
+
+Function AssignStaffWorkZonePrompt(Actor akPlayer)
+    EnsureInitialized()
+    FR_SiteConsoleScript targetSite = FindNearestSite(akPlayer, 100.0)
+    If targetSite == None
+        targetSite = LastActiveSite
+    EndIf
+    If targetSite == None && ActiveSites.Length == 1
+        targetSite = ActiveSites[0]
+    EndIf
+
+    If targetSite == None
+        Debug.Notification("No restored site found. Activate your site console first.")
+        Return
+    EndIf
+
+    If targetSite.GetStage() < 3
+        Debug.Notification(targetSite.GetSiteName() + " has no staff yet. Complete Step 3 on the console to hire Workers & Guards first.")
+        Return
+    EndIf
+
+    If FR_Msg_AssignStaff == None
+        Return
+    EndIf
+
+    Int c = FR_Msg_AssignStaff.Show()
+    If c == 0
+        targetSite.AssignStaffZone(akPlayer, false)
+    ElseIf c == 1
+        targetSite.AssignStaffZone(akPlayer, true)
+    ElseIf c == 2
+        targetSite.ResetStaffToConsole()
+    EndIf
 EndFunction
 
 Function OrderRelayPrompt(Actor akPlayer)
