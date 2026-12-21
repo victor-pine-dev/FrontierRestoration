@@ -9,6 +9,7 @@ EndGroup
 
 Group ScanKeywords
     Keyword Property ActorTypeNPC Auto Const
+    Keyword Property ActorTypeHuman Auto Const
     Keyword Property ActorTypeCreature Auto Const
     Keyword Property ActorTypeRobot Auto Const
     Keyword Property ActorTypeTurret Auto Const
@@ -36,6 +37,7 @@ Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBase
     ; 2. Scan 60m radius for any living hostile NPCs, creatures, robots, or turrets
     Int liveHostiles = 0
     liveHostiles += CountLivingHostiles(player, ActorTypeNPC)
+    liveHostiles += CountLivingHostiles(player, ActorTypeHuman)
     liveHostiles += CountLivingHostiles(player, ActorTypeCreature)
     liveHostiles += CountLivingHostiles(player, ActorTypeRobot)
     liveHostiles += CountLivingHostiles(player, ActorTypeTurret)
@@ -46,7 +48,7 @@ Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBase
         Return
     EndIf
 
-    ; 3. Spawn console 1.8m ahead of the player, facing them
+    ; 3. Spawn console 1.2m ahead of the player, facing them
     ObjectReference consoleRef = player.PlaceAtMe(FR_SiteConsole, 1, true, false, false)
     If consoleRef == None
         RefundRelay(player)
@@ -55,8 +57,8 @@ Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBase
     EndIf
 
     Float yaw = player.GetAngleZ()
-    Float offsetX = 1.8 * Math.Sin(yaw)
-    Float offsetY = 1.8 * Math.Cos(yaw)
+    Float offsetX = 1.2 * Math.Sin(yaw)
+    Float offsetY = 1.2 * Math.Cos(yaw)
 
     consoleRef.MoveTo(player, offsetX, offsetY, 0.0, false)
     consoleRef.SetAngle(0.0, 0.0, yaw + 180.0)

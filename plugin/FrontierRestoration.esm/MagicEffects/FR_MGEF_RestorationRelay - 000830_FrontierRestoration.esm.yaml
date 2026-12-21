@@ -9,6 +9,9 @@ VirtualMachineAdapter:
       Name: ActorTypeCreature
       Object: 1469CF:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeHuman
+      Object: 25E194:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: ActorTypeNPC
       Object: 013794:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty

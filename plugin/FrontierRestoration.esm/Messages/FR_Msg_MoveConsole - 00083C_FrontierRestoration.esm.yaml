@@ -1,0 +1,34 @@
+FormKey: 00083C:FrontierRestoration.esm
+EditorID: FR_Msg_MoveConsole
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Move & Level Console
+    Adjust height or facing here, or walk to any flat spot and open Command Slate -> Move Nearest Console Here.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Snap to Ground (Navmesh)
+- Text:
+    TargetLanguage: English
+    Value: Lower Console (-0.25m)
+- Text:
+    TargetLanguage: English
+    Value: Lower Slightly (-0.05m)
+- Text:
+    TargetLanguage: English
+    Value: Raise Console (+0.25m)
+- Text:
+    TargetLanguage: English
+    Value: Rotate to Face Me
+- Text:
+    TargetLanguage: English
+    Value: Move in Front of Me (At My Feet Height)
+- Text:
+    TargetLanguage: English
+    Value: Back

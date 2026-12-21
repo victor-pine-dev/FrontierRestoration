@@ -9,6 +9,9 @@ VirtualMachineAdapter:
       Name: ActorTypeCreature
       Object: 1469CF:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeHuman
+      Object: 25E194:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: ActorTypeNPC
       Object: 013794:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -35,6 +38,18 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_ConsoleMain
       Object: 00082A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ConsoleStage0
+      Object: 000839:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ConsoleStage1
+      Object: 00083A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ConsoleStage2
+      Object: 00083B:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_MoveConsole
+      Object: 00083C:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_Security
       Object: 00082D:FrontierRestoration.esm

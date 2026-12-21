@@ -11,7 +11,7 @@ BNAM: 4294967295
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Order Real
+    Value: Order Relay
 - Text:
     TargetLanguage: English
     Value: Cancel

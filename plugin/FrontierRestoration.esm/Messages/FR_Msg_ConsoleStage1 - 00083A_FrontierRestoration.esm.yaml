@@ -1,0 +1,28 @@
+FormKey: 00083A:FrontierRestoration.esm
+EditorID: FR_Msg_ConsoleStage1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Restoration Console - Step 2 of 3: Choose Facility Type
+    Area secured! Pick Farm, Mine, Trade, or Research to spawn the Yield Locker and unlock Modules (5,000 cr, or 2,000 cr + mats).
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: 'Step 2: Choose Facility Type (Farm / Mine / Trade / Research)'
+- Text:
+    TargetLanguage: English
+    Value: Move / Level Console
+- Text:
+    TargetLanguage: English
+    Value: Security & Cleanup
+- Text:
+    TargetLanguage: English
+    Value: Dismantle & Pack Up Site
+- Text:
+    TargetLanguage: English
+    Value: Close

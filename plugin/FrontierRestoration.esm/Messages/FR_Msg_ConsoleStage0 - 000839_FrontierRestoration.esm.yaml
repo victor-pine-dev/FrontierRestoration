@@ -1,0 +1,28 @@
+FormKey: 000839:FrontierRestoration.esm
+EditorID: FR_Msg_ConsoleStage0
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Restoration Console - Step 1 of 3: Clean & Secure
+    Next: Clear corpses and hack turrets/bots (2,500 cr, or 1,000 cr + mats).
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: 'Step 1: Clean Corpses & Secure Area'
+- Text:
+    TargetLanguage: English
+    Value: Move / Level Console
+- Text:
+    TargetLanguage: English
+    Value: Security & Cleanup Now
+- Text:
+    TargetLanguage: English
+    Value: Dismantle & Pack Up Site
+- Text:
+    TargetLanguage: English
+    Value: Close

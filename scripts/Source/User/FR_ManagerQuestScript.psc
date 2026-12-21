@@ -231,6 +231,9 @@ Function OpenCommandSlateMenu(Actor akPlayer)
         ElseIf choice == 2
             OpenModuleDeployPrompt(akPlayer)
         ElseIf choice == 3
+            MoveNearestConsoleHere(akPlayer)
+            keepOpen = false
+        ElseIf choice == 4
             OrderRelayPrompt(akPlayer)
         Else
             keepOpen = false
@@ -302,6 +305,15 @@ Function OpenModuleDeployPrompt(Actor akPlayer, FR_SiteConsoleScript akExplicitS
         ; Buttons 0..5 map to Bundle IDs 1..6
         targetSite.DeployOrToggleModule(bundleChoice + 1, akPlayer)
     EndIf
+EndFunction
+
+Function MoveNearestConsoleHere(Actor akPlayer)
+    FR_SiteConsoleScript targetSite = FindNearestSite(akPlayer, 100.0)
+    If targetSite == None
+        Debug.Notification("Stand within 100m of one of your restored sites to move its console.")
+        Return
+    EndIf
+    targetSite.RelocateConsoleToPlayer(akPlayer)
 EndFunction
 
 Function OrderRelayPrompt(Actor akPlayer)
