@@ -31,6 +31,11 @@ Group FarmingFurniture
     Form Property FR_Mod_IrrigationDrone Auto Const
 EndGroup
 
+Group GrowthAndBeaconProps
+    Form Property FR_Mod_Barricade Auto Const
+    ActorBase Property FR_Mod_AlliedTurret Auto Const
+EndGroup
+
 ; ============================================================================
 ; Relative Metric Placement Helper
 ; Starfield Papyrus units are meters. Yaw 0 = +Y (North), Yaw 90 = +X (East).
@@ -147,8 +152,13 @@ Function DespawnBundle(ObjectReference[] akRefs, FR_ManagerQuestScript akMgr)
     While i < akRefs.Length
         ObjectReference refObj = akRefs[i]
         If refObj != None
-            If akMgr != None && akMgr.FR_Alias_Modules != None
-                akMgr.FR_Alias_Modules.RemoveRef(refObj)
+            If akMgr != None
+                If akMgr.FR_Alias_Modules != None
+                    akMgr.FR_Alias_Modules.RemoveRef(refObj)
+                EndIf
+                If (refObj as Actor) != None && akMgr.FR_Alias_Staff != None
+                    akMgr.FR_Alias_Staff.RemoveRef(refObj)
+                EndIf
             EndIf
             refObj.DisableNoWait(false)
             refObj.Delete()
@@ -157,4 +167,123 @@ Function DespawnBundle(ObjectReference[] akRefs, FR_ManagerQuestScript akMgr)
     EndWhile
 
     akRefs.Clear()
+EndFunction
+
+; ============================================================================
+; v1.5 Autonomous Growth & Construction Beacon Spawners
+; ============================================================================
+
+Actor Function SpawnAlliedTurretRelative(ObjectReference akAnchor, Float afRight, Float afForward, Float afZ, Float afYawDelta, FR_ManagerQuestScript akMgr)
+    If akAnchor == None || FR_Mod_AlliedTurret == None
+        Return None
+    EndIf
+
+    Actor turret = SpawnRelative(akAnchor, FR_Mod_AlliedTurret, afRight, afForward, afZ, afYawDelta, akMgr) as Actor
+    If turret != None
+        turret.StopCombat()
+        turret.RemoveFromAllFactions()
+        If akMgr != None
+            If akMgr.FR_AllyFaction != None
+                turret.AddToFaction(akMgr.FR_AllyFaction)
+            EndIf
+            If akMgr.FR_Alias_Staff != None
+                akMgr.FR_Alias_Staff.AddRef(turret)
+            EndIf
+        EndIf
+        turret.EvaluatePackage()
+    EndIf
+
+    Return turret
+EndFunction
+
+ObjectReference[] Function SpawnConstructionScaffold(ObjectReference akAnchor, FR_ManagerQuestScript akMgr)
+    ObjectReference[] refs = new ObjectReference[0]
+    If akAnchor == None
+        Return refs
+    EndIf
+
+    AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,   0.0, 2.2, 0.0,    0.0, akMgr))
+    AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_SupplyCrate, -0.9, 2.3, 0.0,  150.0, akMgr))
+    AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_SupplyCrate,  0.9, 2.3, 0.0, -150.0, akMgr))
+
+    Return refs
+EndFunction
+
+ObjectReference[] Function SpawnBeaconProject(Int aiProjectType, ObjectReference akAnchor, FR_ManagerQuestScript akMgr)
+    ObjectReference[] refs = new ObjectReference[0]
+    If akAnchor == None
+        Return refs
+    EndIf
+
+    If aiProjectType == 1
+        ; Defense Turret Post
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Barricade, -1.0, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Barricade,  1.0, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnAlliedTurretRelative(akAnchor,        0.0, 2.9, 0.0,    0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_SupplyCrate, 1.8, 2.0, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,  -1.7, 2.0, 0.0,  135.0, akMgr))
+
+    ElseIf aiProjectType == 2
+        ; Greenhouse & Crop Plot
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroTower,  -1.3, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroPlanter, 0.0, 2.7, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CropPlanter,  1.4, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WaterTank,    2.4, 2.0, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_FoodCooler,  -2.2, 2.0, 0.0,  135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,    0.0, 1.9, 0.0,    0.0, akMgr))
+
+    ElseIf aiProjectType == 3
+        ; Settler Lounge & Diner
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Table,           0.0, 2.4, 0.0,    0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,          -0.9, 2.4, 0.0,   90.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,           0.9, 2.4, 0.0,  -90.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,           0.0, 1.6, 0.0,    0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,           0.0, 3.2, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CookingStation, -2.0, 2.2, 0.0,  135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_FoodCooler,      2.0, 2.2, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,       0.0, 2.4, 0.0,    0.0, akMgr))
+
+    ElseIf aiProjectType == 4
+        ; Field Workshop & Depot
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_IndustrialBench, -1.2, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WeaponBench,      1.2, 2.6, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_SupplyCrate,     -2.2, 2.0, 0.0,  135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_MedCrate,         2.2, 2.0, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,        0.0, 2.0, 0.0,    0.0, akMgr))
+    EndIf
+
+    Return refs
+EndFunction
+
+ObjectReference[] Function SpawnGrowthTierProps(Int aiGrowthLevel, ObjectReference akAnchor, Bool abIncludeTradeKiosk, FR_ManagerQuestScript akMgr)
+    ObjectReference[] refs = new ObjectReference[0]
+    If akAnchor == None
+        Return refs
+    EndIf
+
+    If aiGrowthLevel == 1
+        ; Expanded Camp (compact props tightly near console)
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_WorkLight,   -1.3,  0.8, 0.0,   0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_SupplyCrate, -1.6, -0.5, 0.0, 135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Table,        0.0, -1.8, 0.0,   0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,       -0.9, -1.8, 0.0,  90.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Chair,        0.9, -1.8, 0.0, -90.0, akMgr))
+
+    ElseIf aiGrowthLevel == 2
+        ; Fortified Outpost
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_Barricade,  -2.3, 1.8, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnAlliedTurretRelative(akAnchor,        -2.3, 2.5, 0.0,    0.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_MedCrate,    2.2, 0.8, 0.0, -135.0, akMgr))
+
+    ElseIf aiGrowthLevel == 3
+        ; Thriving Settlement
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_FoodCooler,   2.3, -0.9, 0.0, -135.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_HydroPlanter, 1.9,  1.9, 0.0,  180.0, akMgr))
+        AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_CropPlanter, -1.8, -1.8, 0.0,    0.0, akMgr))
+        If abIncludeTradeKiosk
+            AppendIfValid(refs, SpawnRelative(akAnchor, FR_Mod_TradeKiosk, 2.7, 0.4, 0.0, -90.0, akMgr))
+        EndIf
+    EndIf
+
+    Return refs
 EndFunction

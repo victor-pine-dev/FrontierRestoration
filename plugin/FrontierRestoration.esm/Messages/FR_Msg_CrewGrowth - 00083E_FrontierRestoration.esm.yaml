@@ -1,0 +1,28 @@
+FormKey: 00083E:FrontierRestoration.esm
+EditorID: FR_Msg_CrewGrowth
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Crew Growth & Work Orders - Growth Level: %.0f / 3 | Built Projects: %.0f
+    Workers expand this base automatically over in-game days, or build Construction Beacons you place.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place Construction Beacon Here (Work Order)
+- Text:
+    TargetLanguage: English
+    Value: Rush Active Build / Next Growth (500 cr Overtime)
+- Text:
+    TargetLanguage: English
+    Value: Toggle Auto-Expand (On / Off)
+- Text:
+    TargetLanguage: English
+    Value: Pack Up Completed Beacon Projects
+- Text:
+    TargetLanguage: English
+    Value: Back

@@ -17,6 +17,8 @@ Group Menus
     Message Property FR_Msg_ChooseFaction Auto Const
     Message Property FR_Msg_Security Auto Const
     Message Property FR_Msg_ConfirmDismantle Auto Const
+    Message Property FR_Msg_CrewGrowth Auto Const
+    Message Property FR_Msg_ChooseBeacon Auto Const
 EndGroup
 
 Group ScanKeywords
@@ -78,6 +80,16 @@ ObjectReference[] ResearchRefs
 ObjectReference[] HydroponicsRefs
 ObjectReference[] OutdoorFarmRefs
 
+Bool AutoExpand = true
+Int GrowthLevel = 0
+Int CyclesSinceGrowth = 0
+ObjectReference[] GrowthRefs
+Int ActiveProjectType = 0
+ObjectReference ActiveBeaconAnchor
+ObjectReference[] ActiveScaffoldRefs
+ObjectReference[] BuiltProjectRefs
+Int CompletedBeaconCount = 0
+
 ; ============================================================================
 ; Lifecycle & Getters
 ; ============================================================================
@@ -115,6 +127,15 @@ Function EnsureArrays()
     If OutdoorFarmRefs == None
         OutdoorFarmRefs = new ObjectReference[0]
     EndIf
+    If GrowthRefs == None
+        GrowthRefs = new ObjectReference[0]
+    EndIf
+    If ActiveScaffoldRefs == None
+        ActiveScaffoldRefs = new ObjectReference[0]
+    EndIf
+    If BuiltProjectRefs == None
+        BuiltProjectRefs = new ObjectReference[0]
+    EndIf
 EndFunction
 
 Int Function GetStage()
@@ -147,7 +168,24 @@ String Function GetStatusSummaryLine()
     If StaffRefs != None
         staffCount = StaffRefs.Length
     EndIf
-    Return "- " + SiteName + " | Stage " + SiteStage + " (" + GetRoleLabel() + ") | " + secMode + " | Staff: " + staffCount + " | Pending: " + PendingCredits + " cr"
+    String buildTag = ""
+    If ActiveProjectType > 0
+        buildTag = " | Building..."
+    EndIf
+    Return "- " + SiteName + " | Stage " + SiteStage + " (" + GetRoleLabel() + ") | Growth Lv " + GrowthLevel + "/3 | " + secMode + " | Staff: " + staffCount + " | Pending: " + PendingCredits + " cr" + buildTag
+EndFunction
+
+String Function GetProjectLabel(Int aiType)
+    If aiType == 1
+        Return "Defense Turret Post"
+    ElseIf aiType == 2
+        Return "Greenhouse & Crop Plot"
+    ElseIf aiType == 3
+        Return "Settler Lounge & Diner"
+    ElseIf aiType == 4
+        Return "Field Workshop & Depot"
+    EndIf
+    Return "Project"
 EndFunction
 
 Int Function CollectCreditsRemote()
@@ -168,6 +206,7 @@ Event OnCellLoad()
 EndEvent
 
 Event OnTimerGameTime(Int aiTimerID)
+    EnsureArrays()
     If aiTimerID == 1 && SiteStage >= 3
         Int cycleCredits = 1200
         If SiteRole == 2
@@ -178,9 +217,34 @@ Event OnTimerGameTime(Int aiTimerID)
             cycleCredits = 1300
         EndIf
 
+        If GrowthLevel == 1
+            cycleCredits = (cycleCredits * 5) / 4
+        ElseIf GrowthLevel == 2
+            cycleCredits = (cycleCredits * 3) / 2
+        ElseIf GrowthLevel >= 3
+            cycleCredits = (cycleCredits * 7) / 4
+        EndIf
+
         PendingCredits += cycleCredits
         PendingSupplyCycles += 1
+        If GrowthLevel >= 3
+            PendingSupplyCycles += 1
+        EndIf
+
+        If AutoExpand && GrowthLevel < 3
+            CyclesSinceGrowth += 1
+            Int reqCycles = 1
+            If GrowthLevel >= 1
+                reqCycles = 2
+            EndIf
+            If CyclesSinceGrowth >= reqCycles
+                AdvanceSiteGrowth(true)
+            EndIf
+        EndIf
+
         StartTimerGameTime(YieldIntervalHours, 1)
+    ElseIf aiTimerID == 2 && ActiveProjectType > 0
+        CompleteActiveProject(true)
     EndIf
 EndEvent
 
@@ -267,18 +331,20 @@ Event OnActivate(ObjectReference akActionRef)
             If choice == 0
                 CollectLocalYields(player)
             ElseIf choice == 1
+                OpenCrewGrowthMenu(player)
+            ElseIf choice == 2
                 If FR_ManagerQuest != None
                     FR_ManagerQuest.OpenModuleDeployPrompt(player, Self)
                 EndIf
-            ElseIf choice == 2
+            ElseIf choice == 3
                 If OpenMoveConsoleMenu(player)
                     keepOpen = false
                 EndIf
-            ElseIf choice == 3
-                OpenSecurityMenu()
             ElseIf choice == 4
-                RecallStaffToConsole()
+                OpenSecurityMenu()
             ElseIf choice == 5
+                RecallStaffToConsole()
+            ElseIf choice == 6
                 If ConfirmAndDismantle(player)
                     keepOpen = false
                 EndIf
@@ -371,20 +437,31 @@ EndFunction
 ; Staff Recruitment & AI Linking
 ; ============================================================================
 
-Function SpawnInitialStaff()
-    ActorBase workerBase = FR_NPC_IndepWorker
-    ActorBase guardBase = FR_NPC_IndepGuard
-
+ActorBase Function GetFactionWorkerBase()
     If FactionFlavor == 2
-        workerBase = FR_NPC_UCWorker
-        guardBase = FR_NPC_UCGuard
+        Return FR_NPC_UCWorker
     ElseIf FactionFlavor == 3
-        workerBase = FR_NPC_FSWorker
-        guardBase = FR_NPC_FSGuard
+        Return FR_NPC_FSWorker
     ElseIf FactionFlavor == 4
-        workerBase = FR_NPC_Farmer
-        guardBase = FR_NPC_FarmGuard
+        Return FR_NPC_Farmer
     EndIf
+    Return FR_NPC_IndepWorker
+EndFunction
+
+ActorBase Function GetFactionGuardBase()
+    If FactionFlavor == 2
+        Return FR_NPC_UCGuard
+    ElseIf FactionFlavor == 3
+        Return FR_NPC_FSGuard
+    ElseIf FactionFlavor == 4
+        Return FR_NPC_FarmGuard
+    EndIf
+    Return FR_NPC_IndepGuard
+EndFunction
+
+Function SpawnInitialStaff()
+    ActorBase workerBase = GetFactionWorkerBase()
+    ActorBase guardBase = GetFactionGuardBase()
 
     SpawnStaffMember(workerBase, -1.5, 1.5)
     SpawnStaffMember(workerBase,  1.5, 1.5)
@@ -393,21 +470,30 @@ Function SpawnInitialStaff()
 EndFunction
 
 Function SpawnStaffMember(ActorBase akBase, Float afOffsetX, Float afOffsetY)
+    SpawnAndLinkStaffMember(akBase, afOffsetX, afOffsetY, None)
+EndFunction
+
+Actor Function SpawnAndLinkStaffMember(ActorBase akBase, Float afOffsetX, Float afOffsetY, ObjectReference akZoneOverride)
     If akBase == None || FR_ManagerQuest == None
-        Return
+        Return None
     EndIf
 
-    Actor staff = Self.PlaceAtMe(akBase, 1, true, false, false) as Actor
+    ObjectReference anchor = akZoneOverride
+    If anchor == None
+        anchor = Self
+    EndIf
+
+    Actor staff = anchor.PlaceAtMe(akBase, 1, true, false, false) as Actor
     If staff == None
-        Return
+        Return None
     EndIf
 
-    staff.MoveTo(Self, afOffsetX, afOffsetY, 0.1, false)
+    staff.MoveTo(anchor, afOffsetX, afOffsetY, 0.1, false)
     If FR_ManagerQuest.FR_Alias_Staff != None
         FR_ManagerQuest.FR_Alias_Staff.AddRef(staff)
     EndIf
     If FR_ManagerQuest.FR_LinkSiteHome != None
-        staff.SetLinkedRef(Self, FR_ManagerQuest.FR_LinkSiteHome)
+        staff.SetLinkedRef(anchor, FR_ManagerQuest.FR_LinkSiteHome)
     EndIf
     If FR_ManagerQuest.FR_AllyFaction != None
         staff.AddToFaction(FR_ManagerQuest.FR_AllyFaction)
@@ -415,6 +501,311 @@ Function SpawnStaffMember(ActorBase akBase, Float afOffsetX, Float afOffsetY)
 
     staff.EvaluatePackage()
     StaffRefs.Add(staff)
+    Return staff
+EndFunction
+
+; ============================================================================
+; v1.5 Autonomous Crew Growth & Construction Beacons
+; ============================================================================
+
+Function OpenCrewGrowthMenu(Actor akPlayer)
+    EnsureArrays()
+    If FR_Msg_CrewGrowth == None
+        Return
+    EndIf
+
+    While true
+        Int gChoice = FR_Msg_CrewGrowth.Show(GrowthLevel as Float, CompletedBeaconCount as Float)
+        If gChoice == 0
+            Int beforeType = ActiveProjectType
+            OpenChooseBeaconPrompt(akPlayer)
+            If beforeType == 0 && ActiveProjectType > 0
+                Return
+            EndIf
+        ElseIf gChoice == 1
+            RushOvertimeProjectOrGrowth(akPlayer)
+        ElseIf gChoice == 2
+            AutoExpand = !AutoExpand
+            If AutoExpand
+                Debug.Notification(SiteName + ": Auto-Expand ENABLED (workers expand every 24-48h).")
+            Else
+                Debug.Notification(SiteName + ": Auto-Expand PAUSED.")
+            EndIf
+        ElseIf gChoice == 3
+            PackUpBeaconProjects()
+        Else
+            Return
+        EndIf
+    EndWhile
+EndFunction
+
+Function OpenChooseBeaconPrompt(Actor akPlayer)
+    EnsureArrays()
+    If SiteStage < 3
+        Debug.Notification("Complete Step 3 (hire Workers & Guards) before placing Construction Beacons.")
+        Return
+    EndIf
+
+    If ActiveProjectType > 0
+        Debug.Notification("Workers are already building " + GetProjectLabel(ActiveProjectType) + "! Wait 12h or Rush Overtime (500 cr) on the console.")
+        Return
+    EndIf
+
+    If FR_Msg_ChooseBeacon == None
+        Return
+    EndIf
+
+    Int choice = FR_Msg_ChooseBeacon.Show()
+    If choice >= 0 && choice <= 3
+        StartConstructionProject(choice + 1, akPlayer)
+    EndIf
+EndFunction
+
+Function StartConstructionProject(Int aiType, Actor akPlayer)
+    EnsureArrays()
+    If akPlayer == None || FR_ManagerQuest == None
+        Return
+    EndIf
+
+    FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+    If spawner == None
+        Return
+    EndIf
+
+    Int fullCr = 1500
+    Int discCr = 600
+    Int iron = 6
+    Int alum = 6
+    Int wire = 3
+
+    If aiType == 2
+        fullCr = 2000
+        discCr = 800
+        iron = 8
+        alum = 10
+        wire = 3
+    ElseIf aiType == 3
+        fullCr = 1800
+        discCr = 750
+        iron = 8
+        alum = 6
+        wire = 2
+    ElseIf aiType == 4
+        fullCr = 2200
+        discCr = 900
+        iron = 10
+        alum = 10
+        wire = 4
+    EndIf
+
+    If !FR_ManagerQuest.TryPayHybridCost(fullCr, discCr, iron, alum, wire)
+        Return
+    EndIf
+
+    If ActiveBeaconAnchor != None
+        If FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(ActiveBeaconAnchor)
+        EndIf
+        ActiveBeaconAnchor.DisableNoWait(false)
+        ActiveBeaconAnchor.Delete()
+        ActiveBeaconAnchor = None
+    EndIf
+
+    If FR_WorkZoneMarkerForm != None
+        ActiveBeaconAnchor = akPlayer.PlaceAtMe(FR_WorkZoneMarkerForm, 1, true, false, false)
+        If ActiveBeaconAnchor != None
+            ActiveBeaconAnchor.MoveTo(akPlayer, 0.0, 0.0, 0.0, false)
+            ActiveBeaconAnchor.SetAngle(0.0, 0.0, akPlayer.GetAngleZ())
+            If FR_ManagerQuest.FR_Alias_Modules != None
+                FR_ManagerQuest.FR_Alias_Modules.AddRef(ActiveBeaconAnchor)
+            EndIf
+        EndIf
+    EndIf
+
+    ObjectReference anchorRef = ActiveBeaconAnchor
+    If anchorRef == None
+        anchorRef = akPlayer
+    EndIf
+
+    ActiveScaffoldRefs = spawner.SpawnConstructionScaffold(anchorRef, FR_ManagerQuest)
+    ActiveProjectType = aiType
+
+    ; Send up to 2 Workers to visibly work on the Construction Beacon
+    Int w = 0
+    While w < 2 && w < StaffRefs.Length
+        Actor worker = StaffRefs[w] as Actor
+        If worker != None && FR_ManagerQuest.FR_LinkSiteHome != None
+            worker.SetLinkedRef(anchorRef, FR_ManagerQuest.FR_LinkSiteHome)
+            worker.EvaluatePackage()
+        EndIf
+        w += 1
+    EndWhile
+
+    StartTimerGameTime(12.0, 2)
+    Debug.Notification(SiteName + ": Work Order placed (" + GetProjectLabel(aiType) + ")! Workers are heading over (12h in-game, or Rush Overtime at console).")
+EndFunction
+
+Function RushOvertimeProjectOrGrowth(Actor akPlayer)
+    If FR_ManagerQuest == None || FR_ManagerQuest.Credits001 == None || akPlayer == None
+        Return
+    EndIf
+
+    If ActiveProjectType <= 0 && GrowthLevel >= 3
+        Debug.Notification("No active build and site is already at max Growth Level 3!")
+        Return
+    EndIf
+
+    Int playerCredits = akPlayer.GetItemCount(FR_ManagerQuest.Credits001)
+    If playerCredits < 500
+        Debug.Notification("Not enough Credits for Overtime Rush (need 500 cr, have " + playerCredits + ").")
+        Return
+    EndIf
+
+    akPlayer.RemoveItem(FR_ManagerQuest.Credits001, 500, false)
+
+    If ActiveProjectType > 0
+        CancelTimerGameTime(2)
+        CompleteActiveProject(true)
+    Else
+        AdvanceSiteGrowth(true)
+    EndIf
+EndFunction
+
+Function CompleteActiveProject(Bool abNotify)
+    EnsureArrays()
+    If ActiveProjectType <= 0
+        Return
+    EndIf
+
+    Int finishedType = ActiveProjectType
+    CancelTimerGameTime(2)
+
+    FR_ModuleSpawnerScript spawner = None
+    If FR_ManagerQuest != None
+        spawner = FR_ManagerQuest.GetModuleSpawner()
+    EndIf
+
+    If spawner != None
+        spawner.DespawnBundle(ActiveScaffoldRefs, FR_ManagerQuest)
+        If ActiveBeaconAnchor != None
+            ObjectReference[] built = spawner.SpawnBeaconProject(finishedType, ActiveBeaconAnchor, FR_ManagerQuest)
+            Int b = 0
+            While b < built.Length && BuiltProjectRefs.Length < 120
+                If built[b] != None
+                    BuiltProjectRefs.Add(built[b])
+                EndIf
+                b += 1
+            EndWhile
+        EndIf
+    EndIf
+
+    If ActiveBeaconAnchor != None
+        If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(ActiveBeaconAnchor)
+        EndIf
+        ActiveBeaconAnchor.DisableNoWait(false)
+        ActiveBeaconAnchor.Delete()
+        ActiveBeaconAnchor = None
+    EndIf
+
+    ActiveProjectType = 0
+    CompletedBeaconCount += 1
+
+    RestoreWorkersHomeLink()
+
+    If abNotify
+        Debug.Notification(SiteName + ": Workers finished building " + GetProjectLabel(finishedType) + "!")
+    EndIf
+EndFunction
+
+Function RestoreWorkersHomeLink()
+    If FR_ManagerQuest == None || FR_ManagerQuest.FR_LinkSiteHome == None
+        Return
+    EndIf
+
+    ObjectReference homeRef = WorkZoneMarkerRef
+    If homeRef == None
+        homeRef = Self
+    EndIf
+
+    Int w = 0
+    While w < 2 && w < StaffRefs.Length
+        Actor worker = StaffRefs[w] as Actor
+        If worker != None
+            worker.SetLinkedRef(homeRef, FR_ManagerQuest.FR_LinkSiteHome)
+            worker.EvaluatePackage()
+        EndIf
+        w += 1
+    EndWhile
+EndFunction
+
+Function PackUpBeaconProjects()
+    EnsureArrays()
+    CancelTimerGameTime(2)
+
+    If FR_ManagerQuest != None
+        FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+        If spawner != None
+            spawner.DespawnBundle(ActiveScaffoldRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(BuiltProjectRefs, FR_ManagerQuest)
+        EndIf
+    EndIf
+
+    If ActiveBeaconAnchor != None
+        If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(ActiveBeaconAnchor)
+        EndIf
+        ActiveBeaconAnchor.DisableNoWait(false)
+        ActiveBeaconAnchor.Delete()
+        ActiveBeaconAnchor = None
+    EndIf
+
+    ActiveProjectType = 0
+    CompletedBeaconCount = 0
+    RestoreWorkersHomeLink()
+    Debug.Notification(SiteName + ": All Construction Beacon projects packed up.")
+EndFunction
+
+Function AdvanceSiteGrowth(Bool abNotify)
+    EnsureArrays()
+    If GrowthLevel >= 3
+        Return
+    EndIf
+
+    GrowthLevel += 1
+    CyclesSinceGrowth = 0
+
+    If FR_ManagerQuest != None
+        FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+        If spawner != None
+            ObjectReference[] tierProps = spawner.SpawnGrowthTierProps(GrowthLevel, Self, TradeHubRefs.Length == 0, FR_ManagerQuest)
+            Int p = 0
+            While p < tierProps.Length && GrowthRefs.Length < 120
+                If tierProps[p] != None
+                    GrowthRefs.Add(tierProps[p])
+                EndIf
+                p += 1
+            EndWhile
+        EndIf
+    EndIf
+
+    If GrowthLevel == 1
+        SpawnAndLinkStaffMember(GetFactionWorkerBase(), -1.2, 1.8, WorkZoneMarkerRef)
+        If abNotify
+            Debug.Notification(SiteName + ": Expanded to Growth Lv 1! Added camp gear, +1 Worker & +25% income.")
+        EndIf
+    ElseIf GrowthLevel == 2
+        SpawnAndLinkStaffMember(GetFactionGuardBase(), -2.4, -1.6, None)
+        If abNotify
+            Debug.Notification(SiteName + ": Expanded to Growth Lv 2! Built turret defense, +1 Guard & +50% income.")
+        EndIf
+    ElseIf GrowthLevel == 3
+        SpawnAndLinkStaffMember(GetFactionWorkerBase(), 1.2, 1.8, WorkZoneMarkerRef)
+        SpawnAndLinkStaffMember(GetFactionGuardBase(), 2.4, -1.6, None)
+        If abNotify
+            Debug.Notification(SiteName + ": Reached max Growth Lv 3! Settlement thriving (+75% income, 2x supplies, +1 Worker & +1 Guard).")
+        EndIf
+    EndIf
 EndFunction
 
 ; ============================================================================
@@ -919,6 +1310,7 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
     EndIf
 
     CancelTimerGameTime(1)
+    CancelTimerGameTime(2)
     CollectLocalYields(akPlayer)
 
     If FR_ManagerQuest != None
@@ -930,7 +1322,19 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
             spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
             spawner.DespawnBundle(HydroponicsRefs, FR_ManagerQuest)
             spawner.DespawnBundle(OutdoorFarmRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(GrowthRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(ActiveScaffoldRefs, FR_ManagerQuest)
+            spawner.DespawnBundle(BuiltProjectRefs, FR_ManagerQuest)
         EndIf
+    EndIf
+
+    If ActiveBeaconAnchor != None
+        If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(ActiveBeaconAnchor)
+        EndIf
+        ActiveBeaconAnchor.DisableNoWait(false)
+        ActiveBeaconAnchor.Delete()
+        ActiveBeaconAnchor = None
     EndIf
 
     If YieldLockerRef != None

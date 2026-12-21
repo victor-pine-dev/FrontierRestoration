@@ -16,6 +16,9 @@ MenuButtons:
     Value: Collect Credits & Supplies
 - Text:
     TargetLanguage: English
+    Value: Crew Growth & Work Orders
+- Text:
+    TargetLanguage: English
     Value: Build / Pack Up Modules Here
 - Text:
     TargetLanguage: English

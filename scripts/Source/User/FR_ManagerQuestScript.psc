@@ -19,6 +19,7 @@ Group Messages
     Message Property FR_Msg_SlateMain Auto Const
     Message Property FR_Msg_HybridPay Auto Const
     Message Property FR_Msg_DeployModule Auto Const
+    Message Property FR_Msg_ChooseBeacon Auto Const
     Message Property FR_Msg_AssignStaff Auto Const
     Message Property FR_Msg_OrderRelay Auto Const
 EndGroup
@@ -241,12 +242,15 @@ Function OpenCommandSlateMenu(Actor akPlayer)
         ElseIf choice == 2
             OpenModuleDeployPrompt(akPlayer)
         ElseIf choice == 3
-            MoveNearestConsoleHere(akPlayer)
+            OpenConstructionBeaconPrompt(akPlayer)
             keepOpen = false
         ElseIf choice == 4
-            AssignStaffWorkZonePrompt(akPlayer)
+            MoveNearestConsoleHere(akPlayer)
             keepOpen = false
         ElseIf choice == 5
+            AssignStaffWorkZonePrompt(akPlayer)
+            keepOpen = false
+        ElseIf choice == 6
             OrderRelayPrompt(akPlayer)
         Else
             keepOpen = false
@@ -318,6 +322,24 @@ Function OpenModuleDeployPrompt(Actor akPlayer, FR_SiteConsoleScript akExplicitS
         ; Buttons 0..5 map to Bundle IDs 1..6
         targetSite.DeployOrToggleModule(bundleChoice + 1, akPlayer)
     EndIf
+EndFunction
+
+Function OpenConstructionBeaconPrompt(Actor akPlayer)
+    EnsureInitialized()
+    FR_SiteConsoleScript targetSite = FindNearestSite(akPlayer, 100.0)
+    If targetSite == None
+        targetSite = LastActiveSite
+    EndIf
+    If targetSite == None && ActiveSites.Length == 1
+        targetSite = ActiveSites[0]
+    EndIf
+
+    If targetSite == None
+        Debug.Notification("Stand near a restored site (or activate its console first) to place a Construction Beacon.")
+        Return
+    EndIf
+
+    targetSite.OpenChooseBeaconPrompt(akPlayer)
 EndFunction
 
 Function MoveNearestConsoleHere(Actor akPlayer)

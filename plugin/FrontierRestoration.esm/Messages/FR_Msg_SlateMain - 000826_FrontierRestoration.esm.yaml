@@ -20,6 +20,9 @@ MenuButtons:
     Value: Build / Pack Up Module Bundle Here
 - Text:
     TargetLanguage: English
+    Value: Place Construction Beacon Here (Work Order)
+- Text:
+    TargetLanguage: English
     Value: Move Nearest Console Here
 - Text:
     TargetLanguage: English

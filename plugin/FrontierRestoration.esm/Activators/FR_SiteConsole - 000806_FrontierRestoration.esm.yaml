@@ -27,6 +27,9 @@ VirtualMachineAdapter:
       Name: FR_ManagerQuest
       Object: 000835:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ChooseBeacon
+      Object: 00083F:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_ChooseFaction
       Object: 00082C:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -47,6 +50,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_ConsoleStage2
       Object: 00083B:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_CrewGrowth
+      Object: 00083E:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_MoveConsole
       Object: 00083C:FrontierRestoration.esm

@@ -1,0 +1,28 @@
+FormKey: 00083F:FrontierRestoration.esm
+EditorID: FR_Msg_ChooseBeacon
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Place Construction Beacon (Work Order)
+    Your workers will gather here and finish building in 12 in-game hours (discounted with mats).
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Defense Turret Post (Allied Turret + Cover) - 1,500 cr
+- Text:
+    TargetLanguage: English
+    Value: Greenhouse & Crop Plot (Planters + Water) - 2,000 cr
+- Text:
+    TargetLanguage: English
+    Value: Settler Lounge & Diner (Seating + Kitchen) - 1,800 cr
+- Text:
+    TargetLanguage: English
+    Value: Field Workshop & Depot (Benches + Crates) - 2,200 cr
+- Text:
+    TargetLanguage: English
+    Value: Cancel

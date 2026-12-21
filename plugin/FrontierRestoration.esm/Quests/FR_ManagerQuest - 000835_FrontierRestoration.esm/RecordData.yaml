@@ -33,6 +33,9 @@ VirtualMachineAdapter:
       Name: FR_Msg_AssignStaff
       Object: 00083D:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_ChooseBeacon
+      Object: 00083F:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_DeployModule
       Object: 000824:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -58,6 +61,15 @@ VirtualMachineAdapter:
       Object: 246B65:Starfield.esm
   - Name: FR_ModuleSpawnerScript
     Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_AlliedTurret
+      Object: 0713FF:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_Barricade
+      Object: 2C5424:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Mod_WorkLight
+      Object: 2A324C:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Mod_Bed
       Object: 1E2800:Starfield.esm
