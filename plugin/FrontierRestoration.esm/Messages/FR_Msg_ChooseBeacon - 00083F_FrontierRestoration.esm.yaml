@@ -5,7 +5,7 @@ Description:
   TargetLanguage: English
   Value: |-
     Place Construction Beacon (Work Order)
-    Your workers will gather here and finish building in 12 in-game hours (discounted with mats).
+    Your workers will gather here and finish building in 48 in-game hours (discounted with mats).
 Flags:
 - MessageBox
 - 0x4

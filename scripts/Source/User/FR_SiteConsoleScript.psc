@@ -168,11 +168,24 @@ String Function GetStatusSummaryLine()
     If StaffRefs != None
         staffCount = StaffRefs.Length
     EndIf
+    String growthTag = "Growth Lv " + GrowthLevel + "/3"
+    If SiteStage >= 3 && GrowthLevel < 3
+        growthTag += " (" + CyclesSinceGrowth + "/" + GetCyclesRequiredForNextGrowth() + "d)"
+    EndIf
     String buildTag = ""
     If ActiveProjectType > 0
         buildTag = " | Building..."
     EndIf
-    Return "- " + SiteName + " | Stage " + SiteStage + " (" + GetRoleLabel() + ") | Growth Lv " + GrowthLevel + "/3 | " + secMode + " | Staff: " + staffCount + " | Pending: " + PendingCredits + " cr" + buildTag
+    Return "- " + SiteName + " | Stage " + SiteStage + " (" + GetRoleLabel() + ") | " + growthTag + " | " + secMode + " | Staff: " + staffCount + " | Pending: " + PendingCredits + " cr" + buildTag
+EndFunction
+
+Int Function GetCyclesRequiredForNextGrowth()
+    If GrowthLevel == 0
+        Return 5
+    ElseIf GrowthLevel == 1
+        Return 10
+    EndIf
+    Return 14
 EndFunction
 
 String Function GetProjectLabel(Int aiType)
@@ -233,10 +246,7 @@ Event OnTimerGameTime(Int aiTimerID)
 
         If AutoExpand && GrowthLevel < 3
             CyclesSinceGrowth += 1
-            Int reqCycles = 1
-            If GrowthLevel >= 1
-                reqCycles = 2
-            EndIf
+            Int reqCycles = GetCyclesRequiredForNextGrowth()
             If CyclesSinceGrowth >= reqCycles
                 AdvanceSiteGrowth(true)
             EndIf
@@ -527,7 +537,7 @@ Function OpenCrewGrowthMenu(Actor akPlayer)
         ElseIf gChoice == 2
             AutoExpand = !AutoExpand
             If AutoExpand
-                Debug.Notification(SiteName + ": Auto-Expand ENABLED (workers expand every 24-48h).")
+                Debug.Notification(SiteName + ": Auto-Expand ENABLED (workers expand every 5-14 in-game days).")
             Else
                 Debug.Notification(SiteName + ": Auto-Expand PAUSED.")
             EndIf
@@ -547,7 +557,7 @@ Function OpenChooseBeaconPrompt(Actor akPlayer)
     EndIf
 
     If ActiveProjectType > 0
-        Debug.Notification("Workers are already building " + GetProjectLabel(ActiveProjectType) + "! Wait 12h or Rush Overtime (500 cr) on the console.")
+        Debug.Notification("Workers are already building " + GetProjectLabel(ActiveProjectType) + "! Wait 48h or Rush Overtime (1,500 cr) on the console.")
         Return
     EndIf
 
@@ -641,8 +651,8 @@ Function StartConstructionProject(Int aiType, Actor akPlayer)
         w += 1
     EndWhile
 
-    StartTimerGameTime(12.0, 2)
-    Debug.Notification(SiteName + ": Work Order placed (" + GetProjectLabel(aiType) + ")! Workers are heading over (12h in-game, or Rush Overtime at console).")
+    StartTimerGameTime(48.0, 2)
+    Debug.Notification(SiteName + ": Work Order placed (" + GetProjectLabel(aiType) + ")! Workers are heading over (48h in-game, or Rush Overtime at console).")
 EndFunction
 
 Function RushOvertimeProjectOrGrowth(Actor akPlayer)
@@ -656,12 +666,12 @@ Function RushOvertimeProjectOrGrowth(Actor akPlayer)
     EndIf
 
     Int playerCredits = akPlayer.GetItemCount(FR_ManagerQuest.Credits001)
-    If playerCredits < 500
-        Debug.Notification("Not enough Credits for Overtime Rush (need 500 cr, have " + playerCredits + ").")
+    If playerCredits < 1500
+        Debug.Notification("Not enough Credits for Overtime Rush (need 1,500 cr, have " + playerCredits + ").")
         Return
     EndIf
 
-    akPlayer.RemoveItem(FR_ManagerQuest.Credits001, 500, false)
+    akPlayer.RemoveItem(FR_ManagerQuest.Credits001, 1500, false)
 
     If ActiveProjectType > 0
         CancelTimerGameTime(2)
