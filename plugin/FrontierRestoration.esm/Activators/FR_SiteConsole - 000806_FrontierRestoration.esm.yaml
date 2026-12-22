@@ -54,6 +54,9 @@ VirtualMachineAdapter:
       Name: FR_Msg_CrewGrowth
       Object: 00083E:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_MapMarkerName
+      Object: 000840:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Msg_MoveConsole
       Object: 00083C:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -86,6 +89,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_WorkZoneMarkerForm
       Object: 000034:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MapMarkerForm
+      Object: 000010:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: FR_Yield_Mining
       Object: 000823:FrontierRestoration.esm

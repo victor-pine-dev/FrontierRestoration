@@ -5,6 +5,8 @@ Group CoreLinks
     FR_ManagerQuestScript Property FR_ManagerQuest Auto Const
     Form Property FR_DefaultYieldLocker Auto Const
     Form Property FR_WorkZoneMarkerForm Auto Const
+    Form Property MapMarkerForm Auto Const
+    Message Property FR_Msg_MapMarkerName Auto Const
 EndGroup
 
 Group Menus
@@ -103,6 +105,32 @@ Function InitializeSite(String asSiteName)
     If FR_ManagerQuest != None
         FR_ManagerQuest.RegisterSite(Self)
     EndIf
+    RefreshSiteMapMarker(false)
+EndFunction
+
+Bool Function RefreshSiteMapMarker(Bool abNotify = false)
+    If MapMarkerForm == None
+        Return false
+    EndIf
+
+    ObjectReference poiMarker = Game.FindClosestReferenceOfTypeFromRef(MapMarkerForm, Self, 150.0)
+    If poiMarker != None
+        poiMarker.AddToMapScanned(true)
+        poiMarker.EnableFastTravel(true)
+        poiMarker.SetMarkerVisibleOnStarMap(true)
+        If FR_Msg_MapMarkerName != None
+            poiMarker.SetOverrideName(FR_Msg_MapMarkerName)
+        EndIf
+        If abNotify
+            Debug.Notification(SiteName + ": Nearby POI map marker updated for Planet/Surface map & fast travel!")
+        EndIf
+        Return true
+    EndIf
+
+    If abNotify
+        Debug.Notification(SiteName + ": No vanilla POI map marker within 150m. Use Quest Map Markers or Command Slate Fast Travel.")
+    EndIf
+    Return false
 EndFunction
 
 Function EnsureArrays()
@@ -215,6 +243,7 @@ Event OnCellLoad()
     EnsureArrays()
     If SiteStage >= 1
         EnforceSiteSecurity(false)
+        RefreshSiteMapMarker(false)
     EndIf
 EndEvent
 
@@ -383,6 +412,7 @@ Function HandleAdvanceStage(Actor akPlayer)
         If FR_ManagerQuest.TryPayHybridCost(2500, 1000, 10, 10, 4)
             SiteStage = 1
             EnforceSiteSecurity(true)
+            RefreshSiteMapMarker(false)
             Debug.Notification(SiteName + ": Step 1 done! Area secured & cleaned. Open console for Step 2: Choose Facility Type.")
         EndIf
 

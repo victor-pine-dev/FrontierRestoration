@@ -1,0 +1,37 @@
+FormKey: 000841:FrontierRestoration.esm
+EditorID: FR_Msg_TravelAndMap
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Fast Travel & Map Markers (Active Sites: %.0f)
+    Jump directly to any restored base from anywhere in the galaxy, or toggle Galaxy/Planet map markers.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Fast Travel to Most Recent Site
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #1'
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #2'
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #3'
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #4'
+- Text:
+    TargetLanguage: English
+    Value: Toggle Galaxy / Planet Map Markers (On / Off)
+- Text:
+    TargetLanguage: English
+    Value: Refresh Nearby POI Map Marker Now
+- Text:
+    TargetLanguage: English
+    Value: Back

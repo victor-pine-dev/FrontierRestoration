@@ -48,6 +48,9 @@ VirtualMachineAdapter:
       Name: FR_Msg_SlateMain
       Object: 000826:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Msg_TravelAndMap
+      Object: 000841:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_RestorationRelay
       Object: 000831:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -141,13 +144,24 @@ VirtualMachineAdapter:
   ExtraBindDataVersion: 0
   Script:
     Name: ''
+Name:
+  TargetLanguage: English
+  Value: Frontier Restoration - Restored Sites
 Data:
   Flags:
   - StartGameEnabled
   - StartsEnabled
   - RunOnce
   Unused: 0x000000
+  Type: Misc
 UnusedConditions: []
+Objectives:
+- Index: 10
+  DisplayText:
+    TargetLanguage: English
+    Value: Visit your Restored Frontier Sites
+  Targets:
+  - AliasID: 1
 Aliases:
 - MutagenObjectType: QuestCollectionAlias
   Collection:

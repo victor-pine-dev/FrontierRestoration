@@ -14,6 +14,9 @@ MenuButtons:
     Value: Site Status Report
 - Text:
     TargetLanguage: English
+    Value: Fast Travel & Map Markers
+- Text:
+    TargetLanguage: English
     Value: Wire All Pending Credits
 - Text:
     TargetLanguage: English

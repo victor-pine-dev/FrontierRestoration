@@ -17,6 +17,7 @@ EndGroup
 
 Group Messages
     Message Property FR_Msg_SlateMain Auto Const
+    Message Property FR_Msg_TravelAndMap Auto Const
     Message Property FR_Msg_HybridPay Auto Const
     Message Property FR_Msg_DeployModule Auto Const
     Message Property FR_Msg_ChooseBeacon Auto Const
@@ -30,6 +31,7 @@ Group Tuning
 EndGroup
 
 Bool bStarterKitGranted = false
+Bool bMapTrackingHidden = false
 Int NextSiteNumber = 0
 FR_SiteConsoleScript[] ActiveSites
 FR_SiteConsoleScript LastActiveSite
@@ -57,13 +59,30 @@ Event OnQuestInit()
     EnsureInitialized()
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     EnsureStarterKit()
+    SyncMapTracking()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsureInitialized()
     EnsureStarterKit()
+    SyncMapTracking()
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
 EndEvent
+
+Function SyncMapTracking()
+    EnsureInitialized()
+    Bool shouldShow = (!bMapTrackingHidden) && (ActiveSites.Length > 0)
+    SetObjectiveDisplayed(10, shouldShow, false)
+
+    Int i = 0
+    While i < ActiveSites.Length
+        FR_SiteConsoleScript site = ActiveSites[i]
+        If site != None && site.Is3DLoaded()
+            site.RefreshSiteMapMarker(false)
+        EndIf
+        i += 1
+    EndWhile
+EndFunction
 
 Function EnsureInitialized()
     If ActiveSites == None
@@ -111,6 +130,7 @@ Function RegisterSite(FR_SiteConsoleScript akSite)
     EndIf
 
     LastActiveSite = akSite
+    SyncMapTracking()
 EndFunction
 
 Function UnregisterSite(FR_SiteConsoleScript akSite)
@@ -127,6 +147,8 @@ Function UnregisterSite(FR_SiteConsoleScript akSite)
     If FR_Alias_Consoles != None
         FR_Alias_Consoles.RemoveRef(akSite)
     EndIf
+
+    SyncMapTracking()
 EndFunction
 
 FR_SiteConsoleScript Function FindNearestSite(ObjectReference akOrigin, Float afMaxRadius = 60.0)
@@ -238,24 +260,87 @@ Function OpenCommandSlateMenu(Actor akPlayer)
         If choice == 0
             ShowGlobalReport()
         ElseIf choice == 1
-            WireAllPendingCredits(akPlayer)
+            If OpenTravelAndMapMenu(akPlayer)
+                keepOpen = false
+            EndIf
         ElseIf choice == 2
-            OpenModuleDeployPrompt(akPlayer)
+            WireAllPendingCredits(akPlayer)
         ElseIf choice == 3
+            OpenModuleDeployPrompt(akPlayer)
+        ElseIf choice == 4
             OpenConstructionBeaconPrompt(akPlayer)
             keepOpen = false
-        ElseIf choice == 4
+        ElseIf choice == 5
             MoveNearestConsoleHere(akPlayer)
             keepOpen = false
-        ElseIf choice == 5
+        ElseIf choice == 6
             AssignStaffWorkZonePrompt(akPlayer)
             keepOpen = false
-        ElseIf choice == 6
+        ElseIf choice == 7
             OrderRelayPrompt(akPlayer)
         Else
             keepOpen = false
         EndIf
     EndWhile
+EndFunction
+
+Bool Function OpenTravelAndMapMenu(Actor akPlayer)
+    EnsureInitialized()
+    If FR_Msg_TravelAndMap == None
+        Return false
+    EndIf
+
+    While true
+        Int choice = FR_Msg_TravelAndMap.Show(ActiveSites.Length as Float)
+        If choice == 0
+            FR_SiteConsoleScript recent = LastActiveSite
+            If recent == None && ActiveSites.Length > 0
+                recent = ActiveSites[ActiveSites.Length - 1]
+            EndIf
+            If TryFastTravelToSite(recent)
+                Return true
+            EndIf
+        ElseIf choice >= 1 && choice <= 4
+            Int idx = choice - 1
+            If idx < ActiveSites.Length && ActiveSites[idx] != None
+                If TryFastTravelToSite(ActiveSites[idx])
+                    Return true
+                EndIf
+            Else
+                Debug.Notification("You only have " + ActiveSites.Length + " restored site(s).")
+            EndIf
+        ElseIf choice == 5
+            bMapTrackingHidden = !bMapTrackingHidden
+            SyncMapTracking()
+            If bMapTrackingHidden
+                Debug.Notification("Galaxy & Planet Map Markers HIDDEN.")
+            Else
+                Debug.Notification("Galaxy & Planet Map Markers ENABLED! Track 'Frontier Restoration - Restored Sites' in Missions.")
+            EndIf
+        ElseIf choice == 6
+            FR_SiteConsoleScript nearSite = FindNearestSite(akPlayer, 150.0)
+            If nearSite != None
+                nearSite.RefreshSiteMapMarker(true)
+            Else
+                Debug.Notification("Stand within 150m of a restored site to refresh its POI map marker.")
+            EndIf
+        Else
+            Return false
+        EndIf
+    EndWhile
+
+    Return false
+EndFunction
+
+Bool Function TryFastTravelToSite(FR_SiteConsoleScript akSite)
+    If akSite == None
+        Debug.Notification("No restored sites yet.")
+        Return false
+    EndIf
+
+    Debug.Notification("Fast traveling to " + akSite.GetSiteName() + "...")
+    Game.FastTravel(akSite)
+    Return true
 EndFunction
 
 Function ShowGlobalReport()
