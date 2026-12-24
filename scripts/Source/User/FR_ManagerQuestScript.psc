@@ -30,11 +30,18 @@ Group Tuning
     Float Property FR_RemoteModuleRadius = 60.0 Auto Const
 EndGroup
 
+Group StaffNames
+    Message[] Property MaleNames Auto Const
+    Message[] Property FemaleNames Auto Const
+EndGroup
+
 Bool bStarterKitGranted = false
 Bool bMapTrackingHidden = false
 Int NextSiteNumber = 0
 FR_SiteConsoleScript[] ActiveSites
 FR_SiteConsoleScript LastActiveSite
+Actor[] NamedStaffRefs
+Message[] UsedStaffNames
 
 Function SetLastActiveSite(FR_SiteConsoleScript akSite)
     If akSite != None
@@ -79,6 +86,7 @@ Function SyncMapTracking()
         FR_SiteConsoleScript site = ActiveSites[i]
         If site != None && site.Is3DLoaded()
             site.RefreshSiteMapMarker(false)
+            site.EnsureAllStaffNamed()
         EndIf
         i += 1
     EndWhile
@@ -87,6 +95,99 @@ EndFunction
 Function EnsureInitialized()
     If ActiveSites == None
         ActiveSites = new FR_SiteConsoleScript[0]
+    EndIf
+    If NamedStaffRefs == None
+        NamedStaffRefs = new Actor[0]
+    EndIf
+    If UsedStaffNames == None
+        UsedStaffNames = new Message[0]
+    EndIf
+EndFunction
+
+Function EnsureStaffNamed(Actor akStaff, Bool abIsGuard = false)
+    EnsureInitialized()
+    If akStaff == None
+        Return
+    EndIf
+
+    If NamedStaffRefs.Find(akStaff) >= 0
+        Return
+    EndIf
+
+    ActorBase ab = akStaff.GetLeveledActorBase()
+    Int sex = -1
+    If ab != None
+        sex = ab.GetSex()
+    EndIf
+    If sex != 0 && sex != 1
+        sex = Utility.RandomInt(0, 1)
+    EndIf
+
+    Message[] pool = MaleNames
+    If sex == 1
+        pool = FemaleNames
+    EndIf
+    If pool == None || pool.Length == 0
+        Return
+    EndIf
+
+    Int half = pool.Length / 2
+    Int startIdx = 0
+    Int endIdx = half - 1
+    If abIsGuard
+        startIdx = half
+        endIdx = pool.Length - 1
+    EndIf
+    If endIdx < startIdx
+        startIdx = 0
+        endIdx = pool.Length - 1
+    EndIf
+
+    Message chosen = None
+    Int attempt = 0
+    While attempt < 20 && chosen == None
+        Message candidate = pool[Utility.RandomInt(startIdx, endIdx)]
+        If candidate != None && UsedStaffNames.Find(candidate) < 0
+            chosen = candidate
+        EndIf
+        attempt += 1
+    EndWhile
+
+    If chosen == None
+        Int idx = startIdx
+        While idx <= endIdx && chosen == None
+            Message scan = pool[idx]
+            If scan != None && UsedStaffNames.Find(scan) < 0
+                chosen = scan
+            EndIf
+            idx += 1
+        EndWhile
+    EndIf
+
+    If chosen == None
+        chosen = pool[Utility.RandomInt(startIdx, endIdx)]
+    EndIf
+
+    If chosen != None
+        akStaff.SetOverrideName(chosen)
+        If NamedStaffRefs.Length < 120
+            NamedStaffRefs.Add(akStaff)
+        EndIf
+        If UsedStaffNames.Length < 120 && UsedStaffNames.Find(chosen) < 0
+            UsedStaffNames.Add(chosen)
+        EndIf
+    EndIf
+EndFunction
+
+Function ReleaseStaffName(Actor akStaff)
+    EnsureInitialized()
+    If akStaff == None
+        Return
+    EndIf
+
+    Int idx = NamedStaffRefs.Find(akStaff)
+    If idx >= 0
+        NamedStaffRefs.Remove(idx)
     EndIf
 EndFunction
 

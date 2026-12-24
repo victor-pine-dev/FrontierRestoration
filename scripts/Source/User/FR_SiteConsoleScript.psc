@@ -245,6 +245,9 @@ Event OnCellLoad()
         EnforceSiteSecurity(false)
         RefreshSiteMapMarker(false)
     EndIf
+    If SiteStage >= 3
+        EnsureAllStaffNamed()
+    EndIf
 EndEvent
 
 Event OnTimerGameTime(Int aiTimerID)
@@ -298,6 +301,9 @@ Event OnActivate(ObjectReference akActionRef)
     EndIf
 
     EnsureArrays()
+    If SiteStage >= 3
+        EnsureAllStaffNamed()
+    EndIf
     If FR_ManagerQuest != None
         FR_ManagerQuest.SetLastActiveSite(Self)
     EndIf
@@ -539,9 +545,34 @@ Actor Function SpawnAndLinkStaffMember(ActorBase akBase, Float afOffsetX, Float 
         staff.AddToFaction(FR_ManagerQuest.FR_AllyFaction)
     EndIf
 
+    FR_ManagerQuest.EnsureStaffNamed(staff, IsGuardActor(staff))
     staff.EvaluatePackage()
     StaffRefs.Add(staff)
     Return staff
+EndFunction
+
+Bool Function IsGuardActor(Actor akStaff)
+    If akStaff == None
+        Return false
+    EndIf
+    ActorBase b = akStaff.GetBaseObject() as ActorBase
+    Return (b == FR_NPC_IndepGuard || b == FR_NPC_UCGuard || b == FR_NPC_FSGuard || b == FR_NPC_FarmGuard)
+EndFunction
+
+Function EnsureAllStaffNamed()
+    EnsureArrays()
+    If FR_ManagerQuest == None
+        Return
+    EndIf
+
+    Int i = 0
+    While i < StaffRefs.Length
+        Actor staff = StaffRefs[i] as Actor
+        If staff != None
+            FR_ManagerQuest.EnsureStaffNamed(staff, IsGuardActor(staff))
+        EndIf
+        i += 1
+    EndWhile
 EndFunction
 
 ; ============================================================================
@@ -1024,6 +1055,7 @@ EndFunction
 
 Function RecallStaffToConsole()
     EnsureArrays()
+    EnsureAllStaffNamed()
     Int i = 0
     Int moved = 0
     While i < StaffRefs.Length
@@ -1399,8 +1431,13 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
     While i < StaffRefs.Length
         ObjectReference staffRef = StaffRefs[i]
         If staffRef != None
-            If FR_ManagerQuest != None && FR_ManagerQuest.FR_Alias_Staff != None
-                FR_ManagerQuest.FR_Alias_Staff.RemoveRef(staffRef)
+            If FR_ManagerQuest != None
+                If (staffRef as Actor) != None
+                    FR_ManagerQuest.ReleaseStaffName(staffRef as Actor)
+                EndIf
+                If FR_ManagerQuest.FR_Alias_Staff != None
+                    FR_ManagerQuest.FR_Alias_Staff.RemoveRef(staffRef)
+                EndIf
             EndIf
             staffRef.DisableNoWait(false)
             staffRef.Delete()

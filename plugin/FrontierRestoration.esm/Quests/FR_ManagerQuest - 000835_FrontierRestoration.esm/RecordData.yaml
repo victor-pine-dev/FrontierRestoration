@@ -62,6 +62,44 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: MatZeroWire
       Object: 246B65:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MaleNames
+      Objects:
+      - Object: 000842:FrontierRestoration.esm
+      - Object: 000843:FrontierRestoration.esm
+      - Object: 000844:FrontierRestoration.esm
+      - Object: 000845:FrontierRestoration.esm
+      - Object: 000846:FrontierRestoration.esm
+      - Object: 000847:FrontierRestoration.esm
+      - Object: 000848:FrontierRestoration.esm
+      - Object: 000849:FrontierRestoration.esm
+      - Object: 00084A:FrontierRestoration.esm
+      - Object: 00084B:FrontierRestoration.esm
+      - Object: 00084C:FrontierRestoration.esm
+      - Object: 00084D:FrontierRestoration.esm
+      - Object: 00084E:FrontierRestoration.esm
+      - Object: 00084F:FrontierRestoration.esm
+      - Object: 000850:FrontierRestoration.esm
+      - Object: 000851:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: FemaleNames
+      Objects:
+      - Object: 000852:FrontierRestoration.esm
+      - Object: 000853:FrontierRestoration.esm
+      - Object: 000854:FrontierRestoration.esm
+      - Object: 000855:FrontierRestoration.esm
+      - Object: 000856:FrontierRestoration.esm
+      - Object: 000857:FrontierRestoration.esm
+      - Object: 000858:FrontierRestoration.esm
+      - Object: 000859:FrontierRestoration.esm
+      - Object: 00085A:FrontierRestoration.esm
+      - Object: 00085B:FrontierRestoration.esm
+      - Object: 00085C:FrontierRestoration.esm
+      - Object: 00085D:FrontierRestoration.esm
+      - Object: 00085E:FrontierRestoration.esm
+      - Object: 00085F:FrontierRestoration.esm
+      - Object: 000860:FrontierRestoration.esm
+      - Object: 000861:FrontierRestoration.esm
   - Name: FR_ModuleSpawnerScript
     Properties:
     - MutagenObjectType: ScriptObjectProperty
