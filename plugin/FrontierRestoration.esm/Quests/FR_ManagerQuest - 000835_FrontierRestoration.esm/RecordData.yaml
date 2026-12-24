@@ -73,6 +73,14 @@ VirtualMachineAdapter:
       - Object: 000847:FrontierRestoration.esm
       - Object: 000848:FrontierRestoration.esm
       - Object: 000849:FrontierRestoration.esm
+      - Object: 000862:FrontierRestoration.esm
+      - Object: 000863:FrontierRestoration.esm
+      - Object: 000864:FrontierRestoration.esm
+      - Object: 000865:FrontierRestoration.esm
+      - Object: 000866:FrontierRestoration.esm
+      - Object: 000867:FrontierRestoration.esm
+      - Object: 000868:FrontierRestoration.esm
+      - Object: 000869:FrontierRestoration.esm
       - Object: 00084A:FrontierRestoration.esm
       - Object: 00084B:FrontierRestoration.esm
       - Object: 00084C:FrontierRestoration.esm
@@ -81,6 +89,14 @@ VirtualMachineAdapter:
       - Object: 00084F:FrontierRestoration.esm
       - Object: 000850:FrontierRestoration.esm
       - Object: 000851:FrontierRestoration.esm
+      - Object: 00086A:FrontierRestoration.esm
+      - Object: 00086B:FrontierRestoration.esm
+      - Object: 00086C:FrontierRestoration.esm
+      - Object: 00086D:FrontierRestoration.esm
+      - Object: 00086E:FrontierRestoration.esm
+      - Object: 00086F:FrontierRestoration.esm
+      - Object: 000870:FrontierRestoration.esm
+      - Object: 000871:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectListProperty
       Name: FemaleNames
       Objects:
@@ -92,6 +108,14 @@ VirtualMachineAdapter:
       - Object: 000857:FrontierRestoration.esm
       - Object: 000858:FrontierRestoration.esm
       - Object: 000859:FrontierRestoration.esm
+      - Object: 000872:FrontierRestoration.esm
+      - Object: 000873:FrontierRestoration.esm
+      - Object: 000874:FrontierRestoration.esm
+      - Object: 000875:FrontierRestoration.esm
+      - Object: 000876:FrontierRestoration.esm
+      - Object: 000877:FrontierRestoration.esm
+      - Object: 000878:FrontierRestoration.esm
+      - Object: 000879:FrontierRestoration.esm
       - Object: 00085A:FrontierRestoration.esm
       - Object: 00085B:FrontierRestoration.esm
       - Object: 00085C:FrontierRestoration.esm
@@ -100,6 +124,14 @@ VirtualMachineAdapter:
       - Object: 00085F:FrontierRestoration.esm
       - Object: 000860:FrontierRestoration.esm
       - Object: 000861:FrontierRestoration.esm
+      - Object: 00087A:FrontierRestoration.esm
+      - Object: 00087B:FrontierRestoration.esm
+      - Object: 00087C:FrontierRestoration.esm
+      - Object: 00087D:FrontierRestoration.esm
+      - Object: 00087E:FrontierRestoration.esm
+      - Object: 00087F:FrontierRestoration.esm
+      - Object: 000880:FrontierRestoration.esm
+      - Object: 000881:FrontierRestoration.esm
   - Name: FR_ModuleSpawnerScript
     Properties:
     - MutagenObjectType: ScriptObjectProperty
