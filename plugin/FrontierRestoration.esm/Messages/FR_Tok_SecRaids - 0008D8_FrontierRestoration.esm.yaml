@@ -1,0 +1,11 @@
+FormKey: 0008D8:FrontierRestoration.esm
+EditorID: FR_Tok_SecRaids
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Allow Raids (Guard Defense)
+Name:
+  TargetLanguage: English
+  Value: Allow Raids (Guard Defense)
+Flags: []
+BNAM: 4294967295

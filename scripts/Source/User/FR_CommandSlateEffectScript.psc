@@ -20,6 +20,6 @@ Event OnEffectStart(ObjectReference akTarget, Actor akCaster, MagicEffect akBase
     EndIf
 
     If FR_ManagerQuest != None
-        FR_ManagerQuest.OpenCommandSlateMenu(player)
+        FR_ManagerQuest.RequestOpenCommandSlate(player)
     EndIf
 EndEvent

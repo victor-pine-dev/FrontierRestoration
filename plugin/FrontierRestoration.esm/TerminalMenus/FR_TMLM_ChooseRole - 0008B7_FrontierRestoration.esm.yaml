@@ -1,0 +1,50 @@
+FormKey: 0008B7:FrontierRestoration.esm
+EditorID: FR_TMLM_ChooseRole
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: 'STEP 2: CHOOSE FACILITY ROLE'
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Cost: 5,000 cr (Supply Drop) OR 2,000 cr + 15 Iron, 15 Aluminum, 8 Zero Wire.
+      Completing Step 2 spawns your Yield Locker beside the console and unlocks all 6 Module Bundles.
+
+      [ COMPARE FACILITY ROLES ]
+      - Mining Operation: 1,200 cr/day + industrial ores & mineral shipments.
+      - Salvage & Trade Depot: 1,800 cr/day + medkits, ammo & trade salvage.
+      - Research Outpost: 1,400 cr/day + manufactured components & tech parts.
+      - Agri-Farm: 1,300 cr/day + organic resources & fresh food provisions.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Mining Operation (1,200 cr/day + Ore)
+  ID: 611
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)
+  ID: 612
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Research Outpost (1,400 cr/day + Components)
+  ID: 613
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Agri-Farm (1,300 cr/day + Organics/Food)
+  ID: 614
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm

@@ -55,6 +55,7 @@ Group Tuning
 EndGroup
 
 String SiteName = "Frontier Outpost"
+Int SiteNumber = 0
 Int SiteStage = 0
 Int SiteRole = 0
 Int FactionFlavor = 1
@@ -104,6 +105,7 @@ Function InitializeSite(String asSiteName)
     EnsureArrays()
     If FR_ManagerQuest != None
         FR_ManagerQuest.RegisterSite(Self)
+        SiteNumber = FR_ManagerQuest.GetSiteNumber(Self)
     EndIf
     RefreshSiteMapMarker(false)
 EndFunction
@@ -172,6 +174,118 @@ EndFunction
 
 String Function GetSiteName()
     Return SiteName
+EndFunction
+
+Int Function GetSiteNumber()
+    If SiteNumber > 0
+        Return SiteNumber
+    EndIf
+    If FR_ManagerQuest != None
+        Return FR_ManagerQuest.GetSiteNumber(Self)
+    EndIf
+    Return 1
+EndFunction
+
+Int Function GetSiteRole()
+    Return SiteRole
+EndFunction
+
+Int Function GetFactionFlavor()
+    Return FactionFlavor
+EndFunction
+
+Bool Function GetAllowRaids()
+    Return AllowRaids
+EndFunction
+
+Int Function GetPendingCredits()
+    Return PendingCredits
+EndFunction
+
+Int Function GetPendingSupplyCycles()
+    Return PendingSupplyCycles
+EndFunction
+
+Int Function GetStaffCount()
+    If StaffRefs != None
+        Return StaffRefs.Length
+    EndIf
+    Return 0
+EndFunction
+
+Int Function GetGrowthLevel()
+    Return GrowthLevel
+EndFunction
+
+Int Function GetCyclesSinceGrowth()
+    Return CyclesSinceGrowth
+EndFunction
+
+Bool Function GetAutoExpand()
+    Return AutoExpand
+EndFunction
+
+Int Function GetActiveProjectType()
+    Return ActiveProjectType
+EndFunction
+
+Int Function GetCompletedBeaconCount()
+    Return CompletedBeaconCount
+EndFunction
+
+Int Function GetDailyCreditsEstimate()
+    Int cycleCredits = 1200
+    If SiteRole == 2
+        cycleCredits = 1800
+    ElseIf SiteRole == 3
+        cycleCredits = 1400
+    ElseIf SiteRole == 4
+        cycleCredits = 1300
+    EndIf
+
+    If GrowthLevel == 1
+        cycleCredits = (cycleCredits * 5) / 4
+    ElseIf GrowthLevel == 2
+        cycleCredits = (cycleCredits * 3) / 2
+    ElseIf GrowthLevel >= 3
+        cycleCredits = (cycleCredits * 7) / 4
+    EndIf
+    Return cycleCredits
+EndFunction
+
+Bool Function IsModuleBought(Int aiBundleType)
+    If aiBundleType == 1
+        Return bBoughtWorkshop
+    ElseIf aiBundleType == 2
+        Return bBoughtTradeHub
+    ElseIf aiBundleType == 3
+        Return bBoughtCrew
+    ElseIf aiBundleType == 4
+        Return bBoughtResearch
+    ElseIf aiBundleType == 5
+        Return bBoughtHydroponics
+    ElseIf aiBundleType == 6
+        Return bBoughtOutdoorFarm
+    EndIf
+    Return false
+EndFunction
+
+Bool Function IsModuleDeployed(Int aiBundleType)
+    EnsureArrays()
+    If aiBundleType == 1
+        Return WorkshopRefs.Length > 0
+    ElseIf aiBundleType == 2
+        Return TradeHubRefs.Length > 0
+    ElseIf aiBundleType == 3
+        Return CrewRefs.Length > 0
+    ElseIf aiBundleType == 4
+        Return ResearchRefs.Length > 0
+    ElseIf aiBundleType == 5
+        Return HydroponicsRefs.Length > 0
+    ElseIf aiBundleType == 6
+        Return OutdoorFarmRefs.Length > 0
+    EndIf
+    Return false
 EndFunction
 
 String Function GetRoleLabel()
@@ -307,6 +421,21 @@ Event OnActivate(ObjectReference akActionRef)
     If FR_ManagerQuest != None
         FR_ManagerQuest.SetLastActiveSite(Self)
     EndIf
+
+    ; Sneak + Activate shortcut jumps straight to transparent 3D height controls
+    If player.IsSneaking()
+        MenuBusy = true
+        OpenMoveConsoleMenu(player)
+        MenuBusy = false
+        Return
+    EndIf
+
+    ; Default: open native full-screen Terminal OS unless Classic Mode is enabled
+    If FR_ManagerQuest != None && !FR_ManagerQuest.IsClassicPopupMode()
+        FR_ManagerQuest.OpenSiteTerminalOS(Self, player)
+        Return
+    EndIf
+
     MenuBusy = true
 
     Bool keepOpen = true
@@ -1368,19 +1497,179 @@ Function DeployOrToggleModule(Int aiBundleType, ObjectReference akAnchor)
 EndFunction
 
 ; ============================================================================
-; Dismantle & Full Cleanup
+; Direct Executors for Frontier OS Terminal Checkout (Zero Extra Popups)
 ; ============================================================================
 
-Bool Function ConfirmAndDismantle(Actor akPlayer)
-    If FR_Msg_ConfirmDismantle == None
-        Return false
+Function CompleteStep1Direct()
+    If SiteStage != 0
+        Return
+    EndIf
+    SiteStage = 1
+    EnforceSiteSecurity(true)
+    RefreshSiteMapMarker(false)
+    Debug.Notification(SiteName + ": Step 1 done! Area secured. Next: Step 2 (Choose Role).")
+EndFunction
+
+Function CompleteStep2Direct(Int aiRole)
+    If SiteStage != 1 || aiRole < 1 || aiRole > 4
+        Return
+    EndIf
+    SiteRole = aiRole
+    SiteStage = 2
+    SpawnYieldLockerNearConsole()
+    Debug.Notification(SiteName + ": " + GetRoleLabel() + " set & Yield Locker spawned! Next: Step 3 (Hire Crew).")
+EndFunction
+
+Function CompleteStep3Direct(Int aiFaction)
+    If SiteStage != 2 || aiFaction < 1 || aiFaction > 4
+        Return
+    EndIf
+    FactionFlavor = aiFaction
+    SiteStage = 3
+    SpawnInitialStaff()
+    StartTimerGameTime(YieldIntervalHours, 1)
+    Debug.Notification(SiteName + ": 2 Workers & 2 Guards hired! Credits & supplies generate every 24h in-game.")
+EndFunction
+
+Function ToggleAutoExpandDirect()
+    AutoExpand = !AutoExpand
+    If AutoExpand
+        Debug.Notification(SiteName + ": Autonomous Crew Expansion ON (5 / 10 / 14 in-game days).")
+    Else
+        Debug.Notification(SiteName + ": Autonomous Crew Expansion PAUSED.")
+    EndIf
+EndFunction
+
+Function ToggleAllowRaidsDirect()
+    AllowRaids = !AllowRaids
+    If AllowRaids
+        Debug.Notification(SiteName + ": Allow Raids ON. Guards & turrets will defend against returning hostiles.")
+    Else
+        Debug.Notification(SiteName + ": Auto-Secure ON. Returning hostiles will be removed automatically.")
+        EnforceSiteSecurity(true)
+    EndIf
+EndFunction
+
+Function MarkModuleBoughtAndDeployDirect(Int aiBundleType, ObjectReference akAnchor)
+    EnsureArrays()
+    If FR_ManagerQuest == None
+        Return
+    EndIf
+    FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+    If spawner == None
+        Return
     EndIf
 
-    Int confirm = FR_Msg_ConfirmDismantle.Show()
-    If confirm != 0
-        Return false
+    If aiBundleType == 1
+        If WorkshopRefs.Length > 0
+            spawner.DespawnBundle(WorkshopRefs, FR_ManagerQuest)
+            Debug.Notification("Workshop Bay packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtWorkshop = true
+        WorkshopRefs = spawner.SpawnBundle(1, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Workshop Bay deployed!")
+    ElseIf aiBundleType == 2
+        If TradeHubRefs.Length > 0
+            spawner.DespawnBundle(TradeHubRefs, FR_ManagerQuest)
+            Debug.Notification("Trade & Yield Hub packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtTradeHub = true
+        TradeHubRefs = spawner.SpawnBundle(2, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Trade & Yield Hub deployed!")
+    ElseIf aiBundleType == 3
+        If CrewRefs.Length > 0
+            spawner.DespawnBundle(CrewRefs, FR_ManagerQuest)
+            Debug.Notification("Crew Quarters packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtCrew = true
+        CrewRefs = spawner.SpawnBundle(3, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Crew Quarters deployed!")
+    ElseIf aiBundleType == 4
+        If ResearchRefs.Length > 0
+            spawner.DespawnBundle(ResearchRefs, FR_ManagerQuest)
+            Debug.Notification("Research & Med Bay packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtResearch = true
+        ResearchRefs = spawner.SpawnBundle(4, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Research & Med Bay deployed!")
+    ElseIf aiBundleType == 5
+        If HydroponicsRefs.Length > 0
+            spawner.DespawnBundle(HydroponicsRefs, FR_ManagerQuest)
+            Debug.Notification("Hydroponics Bay (Indoor) packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtHydroponics = true
+        HydroponicsRefs = spawner.SpawnBundle(5, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Hydroponics Bay (Indoor) deployed!")
+    ElseIf aiBundleType == 6
+        If OutdoorFarmRefs.Length > 0
+            spawner.DespawnBundle(OutdoorFarmRefs, FR_ManagerQuest)
+            Debug.Notification("Outdoor Farm Plots packed up (free to deploy again anytime).")
+            Return
+        EndIf
+        bBoughtOutdoorFarm = true
+        OutdoorFarmRefs = spawner.SpawnBundle(6, akAnchor, FR_ManagerQuest)
+        Debug.Notification("Outdoor Farm Plots & Greenhouse deployed!")
+    EndIf
+EndFunction
+
+Function StartBeaconProjectDirect(Int aiType, Actor akPlayer)
+    EnsureArrays()
+    If akPlayer == None || FR_ManagerQuest == None
+        Return
+    EndIf
+    FR_ModuleSpawnerScript spawner = FR_ManagerQuest.GetModuleSpawner()
+    If spawner == None
+        Return
     EndIf
 
+    If ActiveBeaconAnchor != None
+        If FR_ManagerQuest.FR_Alias_Modules != None
+            FR_ManagerQuest.FR_Alias_Modules.RemoveRef(ActiveBeaconAnchor)
+        EndIf
+        ActiveBeaconAnchor.DisableNoWait(false)
+        ActiveBeaconAnchor.Delete()
+        ActiveBeaconAnchor = None
+    EndIf
+
+    If FR_WorkZoneMarkerForm != None
+        ActiveBeaconAnchor = akPlayer.PlaceAtMe(FR_WorkZoneMarkerForm, 1, true, false, false)
+        If ActiveBeaconAnchor != None
+            ActiveBeaconAnchor.MoveTo(akPlayer, 0.0, 0.0, 0.0, false)
+            ActiveBeaconAnchor.SetAngle(0.0, 0.0, akPlayer.GetAngleZ())
+            If FR_ManagerQuest.FR_Alias_Modules != None
+                FR_ManagerQuest.FR_Alias_Modules.AddRef(ActiveBeaconAnchor)
+            EndIf
+        EndIf
+    EndIf
+
+    ObjectReference anchorRef = ActiveBeaconAnchor
+    If anchorRef == None
+        anchorRef = akPlayer
+    EndIf
+
+    ActiveScaffoldRefs = spawner.SpawnConstructionScaffold(anchorRef, FR_ManagerQuest)
+    ActiveProjectType = aiType
+
+    Int w = 0
+    While w < 2 && w < StaffRefs.Length
+        Actor worker = StaffRefs[w] as Actor
+        If worker != None && FR_ManagerQuest.FR_LinkSiteHome != None
+            worker.SetLinkedRef(anchorRef, FR_ManagerQuest.FR_LinkSiteHome)
+            worker.EvaluatePackage()
+        EndIf
+        w += 1
+    EndWhile
+
+    StartTimerGameTime(48.0, 2)
+    Debug.Notification(SiteName + ": Work Order placed (" + GetProjectLabel(aiType) + ")! Ready in 48h in-game (or Overtime Rush).")
+EndFunction
+
+Function DismantleSiteDirect(Actor akPlayer)
     CancelTimerGameTime(1)
     CancelTimerGameTime(2)
     CollectLocalYields(akPlayer)
@@ -1453,8 +1742,31 @@ Bool Function ConfirmAndDismantle(Actor akPlayer)
         EndIf
     EndIf
 
-    Debug.Notification(SiteName + " dismantled. Restoration Relay refunded.")
+    Debug.Notification(SiteName + " dismantled. Restoration Relay refunded to Aid inventory.")
     Self.DisableNoWait(false)
     Self.Delete()
+EndFunction
+
+Function SnapConsoleToGroundDirect()
+    Self.MoveToNearestNavmeshLocation()
+    Self.SetAngle(0.0, 0.0, Self.GetAngleZ())
+    Debug.Notification("Console snapped to ground! Tip: Sneak + Activate console anytime for 3D height controls.")
+EndFunction
+
+; ============================================================================
+; Dismantle & Full Cleanup (Classic MessageBox path)
+; ============================================================================
+
+Bool Function ConfirmAndDismantle(Actor akPlayer)
+    If FR_Msg_ConfirmDismantle == None
+        Return false
+    EndIf
+
+    Int confirm = FR_Msg_ConfirmDismantle.Show()
+    If confirm != 0
+        Return false
+    EndIf
+
+    DismantleSiteDirect(akPlayer)
     Return true
 EndFunction

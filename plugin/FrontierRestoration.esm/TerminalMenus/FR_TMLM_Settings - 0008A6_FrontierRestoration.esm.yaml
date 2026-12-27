@@ -1,0 +1,61 @@
+FormKey: 0008A6:FrontierRestoration.esm
+EditorID: FR_TMLM_Settings
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: OS SETTINGS & THEMES
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Command Slate Theme: <Token.Name=ThemeTok>
+      Auto-Match Site Console to Hired Faction: <Token.Name=AutoMatchTok>
+
+      [ HOW THEMES WORK ]
+      When Auto-Match is ON, each Site Console automatically uses its crew's look: Independent (Constellation), UC Security (UC), Freestar Deputies (Freestar), and Homestead Farmers (NASA). Turn Auto-Match OFF to apply your chosen theme everywhere. Reopen the console or slate to see the new theme.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Toggle Auto-Match Site Console to Hired Faction (ON / OFF)
+  ID: 901
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Constellation (Navy & Gold)'
+  ID: 911
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: United Colonies (Blue & Silver)'
+  ID: 912
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Ryujin Industries (Crimson & Dark)'
+  ID: 913
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Freestar Collective (Amber)'
+  ID: 914
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: NASA (Classic Aerospace)'
+  ID: 915
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Switch to Classic MessageBox Popup Mode
+  ID: 920
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

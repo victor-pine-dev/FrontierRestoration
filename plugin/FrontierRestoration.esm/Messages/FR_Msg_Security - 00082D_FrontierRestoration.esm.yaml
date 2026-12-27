@@ -4,8 +4,8 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Site Security & Cleanup
-    Auto-Secure removes returning enemies on arrival. Allow Raids lets your guards fight attackers.
+    Security & Cleanup
+    Auto-Secure removes returning hostiles automatically. Allow Raids lets your guards and turrets defend the base.
 Flags:
 - MessageBox
 - 0x4

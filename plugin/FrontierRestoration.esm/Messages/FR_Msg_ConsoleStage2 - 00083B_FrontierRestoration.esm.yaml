@@ -4,9 +4,9 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Restoration Console - Step 3 of 3: Hire Workers & Guards!
-    Yield Locker active and Modules unlocked.
-    Next: Hire 2 Workers + 2 Guards to start daily credits & supplies (7,500 cr, or 3,000 cr + mats).
+    Restoration Console - Step 3 of 3: Hire Crew & Guards
+    Yield Locker placed and Modules unlocked!
+    Next: Hire 2 Workers and 2 Guards to start 24h credits & supplies (7,500 cr, or 3,000 cr + mats).
 Flags:
 - MessageBox
 - 0x4

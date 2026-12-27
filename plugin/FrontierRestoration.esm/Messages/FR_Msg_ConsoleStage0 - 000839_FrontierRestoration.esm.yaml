@@ -5,7 +5,7 @@ Description:
   TargetLanguage: English
   Value: |-
     Restoration Console - Step 1 of 3: Clean & Secure
-    Next: Clear corpses and hack turrets/bots (2,500 cr, or 1,000 cr + mats).
+    Removes corpses and converts hostile turrets/bots into allies (2,500 cr, or 1,000 cr + mats).
 Flags:
 - MessageBox
 - 0x4

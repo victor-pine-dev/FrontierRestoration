@@ -1,0 +1,31 @@
+FormKey: 0008A1:FrontierRestoration.esm
+EditorID: FR_TMLM_SlateSites
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: ALL RESTORED SITES
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Total Active Sites: <Token.Name=TotalSites>  |  Total Pending Credits: <Token.Name=TotalPendCr> cr
+
+      [ SITE LEDGER (SLOTS 1-6) ]
+      - Site #1: <Token.Name=S0Role>  |  <Token.Name=S0Stage>  |  Growth Lv <Token.Name=S0Growth>/3  |  Staff: <Token.Name=S0Staff>  |  Pending: <Token.Name=S0PendCr> cr
+      - Site #2: <Token.Name=S1Role>  |  <Token.Name=S1Stage>  |  Growth Lv <Token.Name=S1Growth>/3  |  Staff: <Token.Name=S1Staff>  |  Pending: <Token.Name=S1PendCr> cr
+      - Site #3: <Token.Name=S2Role>  |  <Token.Name=S2Stage>  |  Growth Lv <Token.Name=S2Growth>/3  |  Staff: <Token.Name=S2Staff>  |  Pending: <Token.Name=S2PendCr> cr
+      - Site #4: <Token.Name=S3Role>  |  <Token.Name=S3Stage>  |  Growth Lv <Token.Name=S3Growth>/3  |  Staff: <Token.Name=S3Staff>  |  Pending: <Token.Name=S3PendCr> cr
+      - Site #5: <Token.Name=S4Role>  |  <Token.Name=S4Stage>  |  Growth Lv <Token.Name=S4Growth>/3  |  Staff: <Token.Name=S4Staff>  |  Pending: <Token.Name=S4PendCr> cr
+      - Site #6: <Token.Name=S5Role>  |  <Token.Name=S5Stage>  |  Growth Lv <Token.Name=S5Growth>/3  |  Staff: <Token.Name=S5Staff>  |  Pending: <Token.Name=S5PendCr> cr
+
+      Supply shipments (ores, meds, ammo, components, or food) are deposited directly inside each site's Yield Locker beside its console.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Wire All Pending Credits to My Account
+  ID: 101
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

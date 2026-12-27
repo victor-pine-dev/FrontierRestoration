@@ -1,0 +1,11 @@
+FormKey: 0008E5:FrontierRestoration.esm
+EditorID: FR_Tok_ItemStep1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Step 1: Clean Corpses & Secure Area'
+Name:
+  TargetLanguage: English
+  Value: 'Step 1: Clean Corpses & Secure Area'
+Flags: []
+BNAM: 4294967295

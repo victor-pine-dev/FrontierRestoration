@@ -1,0 +1,11 @@
+FormKey: 0008FC:FrontierRestoration.esm
+EditorID: FR_Tok_ChkAlreadyDone
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Already completed at this site.
+Name:
+  TargetLanguage: English
+  Value: Already completed at this site.
+Flags: []
+BNAM: 4294967295

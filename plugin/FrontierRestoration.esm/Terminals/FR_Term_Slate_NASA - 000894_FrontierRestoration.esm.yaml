@@ -1,0 +1,19 @@
+FormKey: 000894:FrontierRestoration.esm
+EditorID: FR_Term_Slate_NASA
+FormVersion: 582
+ObjectBounds:
+  First: -0.3, -0.4, 0
+  Second: 0.3, 0.4, 1.5
+Menu: 0008A0:FrontierRestoration.esm
+Background: NASA
+Name:
+  TargetLanguage: English
+  Value: Frontier Command OS
+Model:
+  File: SetDressing\Outpost\OutpostMenuActivator01.nif
+  LightLayer: 1
+PNAM: 0xCC4C3300
+FNAM: 0x0000
+JNAM: 0x6801
+GNAM: 0x6801
+WorkbenchData: 0x00

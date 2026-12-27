@@ -1,0 +1,51 @@
+FormKey: 0008B1:FrontierRestoration.esm
+EditorID: FR_TMLM_SiteSetup
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: SETUP STEPS & INCOME
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>
+      Daily Payout: <Token.Name=SiteDailyCr> cr/day  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> supply shipment(s)
+      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+
+      [ 3-STEP RESTORATION CHECKLIST ]
+      - Step 1 (Clean & Secure): Removes corpses & flips hostile turrets/bots to allied. (2,500 cr, or 1,000 cr + mats)
+      - Step 2 (Choose Role): Sets daily payout & loot type, spawns Yield Locker, unlocks Modules. (5,000 cr, or 2,000 cr + mats)
+      - Step 3 (Hire Crew): Recruits 2 Workers & 2 Guards and starts 24h production. (7,500 cr, or 3,000 cr + mats)
+
+      Supply shipments are placed inside the Yield Locker right next to this console.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Collect Pending Credits & Supplies
+  ID: 501
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Step 1: Clean Corpses & Secure Area'
+  ID: 502
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: 'Step 2: Choose Facility Role & Yield Locker'
+  ID: 503
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B7:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: 'Step 3: Hire 2 Workers & 2 Guards'
+  ID: 504
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B8:FrontierRestoration.esm

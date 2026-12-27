@@ -1,0 +1,11 @@
+FormKey: 000900:FrontierRestoration.esm
+EditorID: FR_Tok_ChkNoCreds
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Not enough Credits for Contractor Supply Drop.
+Name:
+  TargetLanguage: English
+  Value: Not enough Credits for Contractor Supply Drop.
+Flags: []
+BNAM: 4294967295

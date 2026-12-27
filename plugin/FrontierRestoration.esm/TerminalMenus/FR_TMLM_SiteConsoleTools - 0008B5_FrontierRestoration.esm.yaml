@@ -1,0 +1,52 @@
+FormKey: 0008B5:FrontierRestoration.esm
+EditorID: FR_TMLM_SiteConsoleTools
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CONSOLE, MAP & DISMANTLE
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Site #<Token.Name=SiteNum>  |  <Token.Name=SiteRoleTok>
+
+      [ POSITIONING TIPS ]
+      - Move Console Here: Places the console and Yield Locker cleanly in front of you.
+      - Snap to Ground: Drops the console to the nearest navmesh floor height.
+      - Fine-Tune Height in 3D: Arms a transparent height popup (+0.25m / -0.25m / -0.05m / rotate) that opens right after you press TAB to exit this terminal.
+      - Shortcut: Hold Sneak and Activate any physical console to jump straight to 3D height controls!
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Move Console Here (In Front of Me)
+  ID: 531
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Snap Console to Ground (Navmesh)
+  ID: 532
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Fine-Tune Height in 3D (Opens on TAB Exit)
+  ID: 533
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Refresh Nearby Planet POI Map Marker
+  ID: 534
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Dismantle & Pack Up Entire Site
+  ID: 535
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BB:FrontierRestoration.esm

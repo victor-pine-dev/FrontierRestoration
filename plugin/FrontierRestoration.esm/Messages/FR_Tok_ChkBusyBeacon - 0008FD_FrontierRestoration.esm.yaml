@@ -1,0 +1,11 @@
+FormKey: 0008FD:FrontierRestoration.esm
+EditorID: FR_Tok_ChkBusyBeacon
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Workers are already busy on a Construction Beacon.
+Name:
+  TargetLanguage: English
+  Value: Workers are already busy on a Construction Beacon.
+Flags: []
+BNAM: 4294967295

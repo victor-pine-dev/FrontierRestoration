@@ -1,0 +1,11 @@
+FormKey: 0008D7:FrontierRestoration.esm
+EditorID: FR_Tok_SecSafe
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Auto-Secure (Safe Mode)
+Name:
+  TargetLanguage: English
+  Value: Auto-Secure (Safe Mode)
+Flags: []
+BNAM: 4294967295

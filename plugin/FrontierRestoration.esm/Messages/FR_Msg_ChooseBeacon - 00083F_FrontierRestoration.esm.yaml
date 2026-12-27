@@ -4,8 +4,8 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Place Construction Beacon (Work Order)
-    Your workers will gather here and finish building in 48 in-game hours (discounted with mats).
+    Order Construction Beacon (48h Crew Build)
+    Placed right where you stand. Workers put up scaffolding and finish in 48 in-game hours (or pay 1,500 cr Overtime Rush).
 Flags:
 - MessageBox
 - 0x4

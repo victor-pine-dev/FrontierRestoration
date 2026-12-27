@@ -1,0 +1,11 @@
+FormKey: 0008FB:FrontierRestoration.esm
+EditorID: FR_Tok_ChkLocked
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Locked - complete earlier restoration steps first.
+Name:
+  TargetLanguage: English
+  Value: Locked - complete earlier restoration steps first.
+Flags: []
+BNAM: 4294967295

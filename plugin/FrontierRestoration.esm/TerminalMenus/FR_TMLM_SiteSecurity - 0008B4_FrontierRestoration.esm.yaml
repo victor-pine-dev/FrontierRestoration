@@ -1,0 +1,33 @@
+FormKey: 0008B4:FrontierRestoration.esm
+EditorID: FR_TMLM_SiteSecurity
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: SECURITY & CLEANUP
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Current Mode: <Token.Name=SiteSecTok>
+
+      [ SECURITY MODES EXPLAINED ]
+      - Auto-Secure (Safe Mode): Automatically removes returning hostiles and corpses whenever you return to this site, and keeps turrets and bots friendly.
+      - Allow Raids (Guard Defense): Lets returning raiders attack so your hired guards, allied turrets, and bots fight to defend the base.
+
+      Use the manual sweep below anytime if you spot leftover corpses or unhacked robots nearby.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Clean Corpses & Hack Hostile Turrets/Bots Now
+  ID: 521
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Toggle Auto-Secure / Allow Raids
+  ID: 522
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

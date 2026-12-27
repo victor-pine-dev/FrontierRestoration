@@ -51,6 +51,240 @@ VirtualMachineAdapter:
       Name: FR_Msg_TravelAndMap
       Object: 000841:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_Constellation
+      Object: 000890:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_UC
+      Object: 000891:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_Ryujin
+      Object: 000892:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_Freestar
+      Object: 000893:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_NASA
+      Object: 000894:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_Constellation
+      Object: 000895:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_UC
+      Object: 000896:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_Ryujin
+      Object: 000897:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_Freestar
+      Object: 000898:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_NASA
+      Object: 000899:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeConst
+      Object: 0008C0:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeUC
+      Object: 0008C1:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeRyujin
+      Object: 0008C2:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeFS
+      Object: 0008C3:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeNASA
+      Object: 0008C4:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_On
+      Object: 0008C5:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Off
+      Object: 0008C6:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_None
+      Object: 0008C7:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_EmptySlot
+      Object: 0008C8:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Yes
+      Object: 0008C9:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Stage0
+      Object: 0008CA:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Stage1
+      Object: 0008CB:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Stage2
+      Object: 0008CC:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Stage3
+      Object: 0008CD:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_RoleNone
+      Object: 0008CE:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_RoleMining
+      Object: 0008CF:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_RoleTrade
+      Object: 0008D0:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_RoleResearch
+      Object: 0008D1:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_RoleFarm
+      Object: 0008D2:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_FacIndep
+      Object: 0008D3:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_FacUC
+      Object: 0008D4:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_FacFS
+      Object: 0008D5:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_FacFarm
+      Object: 0008D6:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_SecSafe
+      Object: 0008D7:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_SecRaids
+      Object: 0008D8:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Hint0
+      Object: 0008D9:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Hint1
+      Object: 0008DA:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Hint2
+      Object: 0008DB:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_Hint3
+      Object: 0008DC:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ModDeployed
+      Object: 0008DD:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ModPacked
+      Object: 0008DE:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ModUnowned
+      Object: 0008DF:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ProjIdle
+      Object: 0008E0:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ProjTurret
+      Object: 0008E1:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ProjGreenhouse
+      Object: 0008E2:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ProjLounge
+      Object: 0008E3:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ProjWorkshop
+      Object: 0008E4:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemStep1
+      Object: 0008E5:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemRole1
+      Object: 0008E6:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemRole2
+      Object: 0008E7:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemRole3
+      Object: 0008E8:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemRole4
+      Object: 0008E9:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemFac1
+      Object: 0008EA:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemFac2
+      Object: 0008EB:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemFac3
+      Object: 0008EC:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemFac4
+      Object: 0008ED:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod1
+      Object: 0008EE:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod2
+      Object: 0008EF:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod3
+      Object: 0008F0:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod4
+      Object: 0008F1:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod5
+      Object: 0008F2:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemMod6
+      Object: 0008F3:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemBcn1
+      Object: 0008F4:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemBcn2
+      Object: 0008F5:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemBcn3
+      Object: 0008F6:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ItemBcn4
+      Object: 0008F7:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkReady
+      Object: 0008F8:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkFreePlace
+      Object: 0008F9:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkFreePack
+      Object: 0008FA:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkLocked
+      Object: 0008FB:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkAlreadyDone
+      Object: 0008FC:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkBusyBeacon
+      Object: 0008FD:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkNoSite
+      Object: 0008FE:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkSuccess
+      Object: 0008FF:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkNoCreds
+      Object: 000900:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkNoMats
+      Object: 000901:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkDismantled
+      Object: 000902:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ChkWaiting
+      Object: 000903:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_RestorationRelay
       Object: 000831:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty

@@ -1,0 +1,77 @@
+FormKey: 0008A2:FrontierRestoration.esm
+EditorID: FR_TMLM_SlateTravel
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FAST TRAVEL & MAP MARKERS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Galaxy & Planet Mission Markers: <Token.Name=MapTrackTok>
+      Track 'Frontier Restoration - Restored Sites' in your Missions log to spot every base on the Star Map and Planet Map.
+
+      [ QUICK REFERENCE ]
+      - Slot #1: <Token.Name=S0Role>  |  Slot #2: <Token.Name=S1Role>
+      - Slot #3: <Token.Name=S2Role>  |  Slot #4: <Token.Name=S3Role>
+      - Slot #5: <Token.Name=S4Role>  |  Slot #6: <Token.Name=S5Role>
+
+      Select a destination below to fast travel straight to that site from anywhere in the galaxy.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Fast Travel to Most Recent Site
+  ID: 200
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #1'
+  ID: 201
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #2'
+  ID: 202
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #3'
+  ID: 203
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #4'
+  ID: 204
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #5'
+  ID: 205
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Fast Travel to Site #6'
+  ID: 206
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Toggle Galaxy & Planet Mission Markers
+  ID: 210
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Refresh Nearby Planet POI Map Marker
+  ID: 211
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

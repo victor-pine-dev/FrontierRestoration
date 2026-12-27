@@ -1,0 +1,66 @@
+FormKey: 0008B3:FrontierRestoration.esm
+EditorID: FR_TMLM_SiteModules
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: BUILD / PACK UP MODULES
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Target Site: #<Token.Name=SiteNum>  |  Requires Stage 2+
+      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+
+      [ MODULE BUNDLES (BUY ONCE, MOVE FREE FOREVER) ]
+      - Workshop Bay: <Token.Name=Mod1Tok> - Weapon, Spacesuit & Industrial Benches + crate (3,500 cr)
+      - Trade & Yield Hub: <Token.Name=Mod2Tok> - Trade Authority Kiosk + Supply Crate (3,000 cr)
+      - Crew Quarters: <Token.Name=Mod3Tok> - Beds, table, chairs & camp seating (2,500 cr)
+      - Research & Med Bay: <Token.Name=Mod4Tok> - Research Lab, Pharma Lab & Med Crate (3,500 cr)
+      - Hydroponics Bay (Indoor): <Token.Name=Mod5Tok> - Grow towers, planters, cooking station & cooler (3,000 cr)
+      - Outdoor Farm Plots: <Token.Name=Mod6Tok> - Greenhouse dome, pods, crop planters, water tank & bot (3,500 cr)
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Workshop Bay (Deploy / Pack Up)
+  ID: 601
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Trade & Yield Hub (Deploy / Pack Up)
+  ID: 602
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Crew Quarters (Deploy / Pack Up)
+  ID: 603
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Research & Med Bay (Deploy / Pack Up)
+  ID: 604
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Hydroponics Bay - Indoor (Deploy / Pack Up)
+  ID: 605
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Outdoor Farm Plots & Greenhouse (Deploy / Pack Up)
+  ID: 606
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm

@@ -4,8 +4,8 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Crew Growth & Work Orders - Growth Level: %.0f / 3 | Built Projects: %.0f
-    Workers expand this base automatically over in-game days, or build Construction Beacons you place.
+    Crew Growth & Work Orders - Growth Lv %.0f / 3 | Completed Beacons: %.0f
+    Your crew auto-expands every 5 / 10 / 14 in-game days, or builds Construction Beacons you place in 48h.
 Flags:
 - MessageBox
 - 0x4

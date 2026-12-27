@@ -1,0 +1,50 @@
+FormKey: 0008B8:FrontierRestoration.esm
+EditorID: FR_TMLM_ChooseFaction
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: 'STEP 3: HIRE CREW & GUARDS'
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Cost: 7,500 cr (Supply Drop) OR 3,000 cr + 20 Iron, 20 Aluminum, 10 Zero Wire.
+      Hires 2 Workers and 2 Guards with unique names and starts 24h credit & supply generation.
+
+      [ CHOOSE YOUR CREW FLAVOR ]
+      - Independent Colonists: Frontier settlers & militia (Auto-theme: Constellation)
+      - UC Security: United Colonies engineers & armored guards (Auto-theme: UC)
+      - Freestar Deputies: Akila technicians & lawmen (Auto-theme: Freestar)
+      - Homestead Farmers (L.I.S.T.): Ag-workers & watchmen (Auto-theme: NASA)
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Independent Colonists (Constellation Theme)
+  ID: 621
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: UC Security (United Colonies Theme)
+  ID: 622
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Freestar Deputies (Freestar Collective Theme)
+  ID: 623
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Homestead Farmers / L.I.S.T. (NASA Theme)
+  ID: 624
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008BA:FrontierRestoration.esm

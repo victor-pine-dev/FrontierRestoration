@@ -5,7 +5,7 @@ Description:
   TargetLanguage: English
   Value: |-
     Fast Travel & Map Markers (Active Sites: %.0f)
-    Jump directly to any restored base from anywhere in the galaxy, or toggle Galaxy/Planet map markers.
+    Jump to any restored base from anywhere in the galaxy, or toggle Mission map markers.
 Flags:
 - MessageBox
 - 0x4

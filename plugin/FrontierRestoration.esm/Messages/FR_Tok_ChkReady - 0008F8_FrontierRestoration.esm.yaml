@@ -1,0 +1,11 @@
+FormKey: 0008F8:FrontierRestoration.esm
+EditorID: FR_Tok_ChkReady
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Ready to order - choose a payment option below.
+Name:
+  TargetLanguage: English
+  Value: Ready to order - choose a payment option below.
+Flags: []
+BNAM: 4294967295

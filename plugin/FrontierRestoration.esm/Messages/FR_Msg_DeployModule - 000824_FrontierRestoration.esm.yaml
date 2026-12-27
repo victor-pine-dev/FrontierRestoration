@@ -3,7 +3,7 @@ EditorID: FR_Msg_DeployModule
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Select a Module Bundle to deploy facing you (or Pack Up an existing bundle).
+  Value: Buy a Module Bundle once, then deploy or pack it up for FREE anytime within 60m of your console.
 Flags:
 - MessageBox
 - 0x4

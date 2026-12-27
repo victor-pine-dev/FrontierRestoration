@@ -3,7 +3,7 @@ EditorID: FR_Msg_OrderRelay
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Order a new Restoration Relay for %.0f Credits?
+  Value: Order an extra Restoration Relay for %.0f Credits? Delivered straight to your Aid inventory so you can claim another cleared location.
 Flags:
 - MessageBox
 - 0x4

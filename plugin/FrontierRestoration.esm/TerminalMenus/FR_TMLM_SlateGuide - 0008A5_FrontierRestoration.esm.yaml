@@ -1,0 +1,32 @@
+FormKey: 0008A5:FrontierRestoration.esm
+EditorID: FR_TMLM_SlateGuide
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FRONTIER FIELD GUIDE
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      [ 1. CLAIMING A SITE ]
+      Clear out all living hostiles at an abandoned outpost, mine, or POI. Use a Restoration Relay from your Aid inventory to drop a physical Restoration Console facing you.
+
+      [ 2. THE 3 SETUP STEPS ]
+      - Step 1 (Clean & Secure): Removes corpses and converts hostile turrets and bots into allies. Cost: 2,500 cr (or 1,000 cr + mats).
+      - Step 2 (Choose Role): Pick Mining (1,200 cr/day + Ore), Salvage & Trade (1,800 cr/day + Meds/Ammo), Research (1,400 cr/day + Components), or Agri-Farm (1,300 cr/day + Organics/Food). Spawns a Yield Locker and unlocks Modules. Cost: 5,000 cr (or 2,000 cr + mats).
+      - Step 3 (Hire Crew): Hire 2 Workers and 2 Guards (Independent, UC, Freestar, or Homestead Farmers). Starts daily income and sets your console theme. Cost: 7,500 cr (or 3,000 cr + mats).
+
+      [ 3. HYBRID CONTRACTOR PAYMENTS ]
+      Every upgrade, module, and beacon gives you two choices: pay Full Credits for a contractor supply drop, or pay Discounted Credits plus scavenged Iron, Aluminum, and Zero Wire.
+
+      [ 4. AUTONOMOUS CREW GROWTH & BEACONS ]
+      After Step 3, your crew expands automatically through Growth Levels 1, 2, and 3 over 5, 10, and 14 in-game days (adding lights, barricades, turrets, extra staff, up to +75% income, and 2x supplies). Place Construction Beacons anywhere to have workers build custom structures in 48h, or pay 1,500 cr Overtime Rush.
+
+      [ 5. MOVING THE CONSOLE IN 3D ]
+      Use Console & Pack inside the Terminal OS to move/snap, or choose Fine-Tune Height in 3D (opens right after pressing TAB). Tip: Hold Sneak and Activate any physical console to jump straight to 3D height controls.
+
+      [ 6. VANILLA OUTPOST COMPATIBILITY ]
+      Frontier Restoration uses zero outpost beacons or build-budget slots, so it works side-by-side with Starfield's built-in outpost builder with no conflicts.
+  UseTemplatedText: False

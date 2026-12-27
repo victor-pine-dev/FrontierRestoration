@@ -1,0 +1,11 @@
+FormKey: 0008FF:FrontierRestoration.esm
+EditorID: FR_Tok_ChkSuccess
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Order complete! Press TAB to view in the world.
+Name:
+  TargetLanguage: English
+  Value: Order complete! Press TAB to view in the world.
+Flags: []
+BNAM: 4294967295

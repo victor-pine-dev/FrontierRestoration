@@ -3,7 +3,7 @@ EditorID: FR_Msg_ChooseRole
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: "Choose this facility's operational role:"
+  Value: 'Step 2 - Choose this site''s daily production role (spawns Yield Locker & unlocks Modules):'
 Flags:
 - MessageBox
 - 0x4

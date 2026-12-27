@@ -1,0 +1,78 @@
+FormKey: 0008B0:FrontierRestoration.esm
+EditorID: FR_TMLM_SiteMain
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: RESTORATION CONSOLE OS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>
+      Role: <Token.Name=SiteRoleTok>  |  Crew: <Token.Name=SiteFacTok> (<Token.Name=SiteStaff> on duty)
+      Growth: Lv <Token.Name=SiteGrowth>/3 (<Token.Name=SiteGrowthDays>/<Token.Name=SiteGrowthReq>d)  |  Security: <Token.Name=SiteSecTok>
+      Income: <Token.Name=SiteDailyCr> cr/day  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> shipment(s)
+
+      [ YOUR WALLET ]
+      - Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+
+      [ NEXT STEP ]
+      <Token.Name=NextHintTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Setup & Income
+  Flags:
+  - CreatesNewWindow
+  ID: 1
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B1:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Crew & Growth
+  Flags:
+  - CreatesNewWindow
+  ID: 2
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B2:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Build Modules
+  Flags:
+  - CreatesNewWindow
+  ID: 3
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B3:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Security
+  Flags:
+  - CreatesNewWindow
+  ID: 4
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B4:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Console & Pack
+  Flags:
+  - CreatesNewWindow
+  ID: 5
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008B5:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: OS Settings
+  Flags:
+  - CreatesNewWindow
+  ID: 6
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A6:FrontierRestoration.esm

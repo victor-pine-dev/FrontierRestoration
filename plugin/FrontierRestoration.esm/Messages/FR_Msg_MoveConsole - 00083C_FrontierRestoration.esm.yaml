@@ -4,8 +4,9 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Move & Level Console
-    Adjust height or facing here, or walk to any flat spot and open Command Slate -> Move Nearest Console Here.
+    3D Console Height & Facing Controls
+    Nudge height, snap to the floor, or rotate right in front of you.
+    Tip: Hold Sneak + Activate any console to open this box directly.
 Flags:
 - MessageBox
 - 0x4

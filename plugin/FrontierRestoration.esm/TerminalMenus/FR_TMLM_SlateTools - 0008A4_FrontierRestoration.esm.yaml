@@ -1,0 +1,51 @@
+FormKey: 0008A4:FrontierRestoration.esm
+EditorID: FR_TMLM_SlateTools
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FIELD TOOLS & RELAYS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Nearest Restored Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
+      Wallet: <Token.Name=PlayCr> cr
+
+      [ TOOL GUIDE ]
+      - Move Nearest Console Here: Teleports the console and Yield Locker to a flat spot right in front of you (within 100m).
+      - Assign Staff Work Zone: Stand inside any building or yard (works past airlocks and doors) to station workers or your entire crew there.
+      - Order Restoration Relay: Buy an extra relay to claim another abandoned mine, outpost, or POI.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Move Nearest Console Here
+  ID: 401
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Move Workers Inside This Building / Work Zone
+  ID: 402
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Move All Staff (Workers + Guards) Here
+  ID: 403
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Reset All Staff Back to Console
+  ID: 404
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Order Extra Restoration Relay (1,500 cr)
+  ID: 405
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

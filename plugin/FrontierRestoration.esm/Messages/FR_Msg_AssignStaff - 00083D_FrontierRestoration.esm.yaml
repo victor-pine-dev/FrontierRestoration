@@ -5,7 +5,7 @@ Description:
   TargetLanguage: English
   Value: |-
     Assign Staff Work Zone
-    Stand inside any building or work area to station your staff there (works past airlocks & doors).
+    Stand inside any building or yard (works past airlocks and doors) to station your crew there.
 Flags:
 - MessageBox
 - 0x4

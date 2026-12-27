@@ -5,7 +5,8 @@ Description:
   TargetLanguage: English
   Value: |-
     Restoration Console - OPERATIONAL (Staff: %.0f | Pending: %.0f cr)
-    Workers & guards are on duty. Income & supplies generate every 24h in-game.
+    Your crew is on duty. Credits & supply shipments arrive every 24 in-game hours.
+    Tip: Hold Sneak + Activate this console anytime to jump straight to 3D height controls.
 Flags:
 - MessageBox
 - 0x4

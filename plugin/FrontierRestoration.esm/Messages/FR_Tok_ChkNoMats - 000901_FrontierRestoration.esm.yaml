@@ -1,0 +1,11 @@
+FormKey: 000901:FrontierRestoration.esm
+EditorID: FR_Tok_ChkNoMats
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Missing Credits or Materials for Discounted Build.
+Name:
+  TargetLanguage: English
+  Value: Missing Credits or Materials for Discounted Build.
+Flags: []
+BNAM: 4294967295

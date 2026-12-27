@@ -1,0 +1,28 @@
+FormKey: 0008BB:FrontierRestoration.esm
+EditorID: FR_TMLM_ConfirmDismantle
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CONFIRM SITE DISMANTLE
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Warning: This packs up ALL modules, beacons, staff, and the Yield Locker at Site #<Token.Name=SiteNum>.
+
+      [ WHAT YOU GET BACK ]
+      - All pending Credits and supply shipments are collected automatically.
+      - Your Restoration Relay is refunded to your Aid inventory so you can reclaim another location.
+
+      [ RESULT ]
+      <Token.Name=ChkMsgTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: YES - Dismantle This Site & Refund Restoration Relay
+  ID: 541
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

@@ -1,0 +1,76 @@
+FormKey: 0008A0:FrontierRestoration.esm
+EditorID: FR_TMLM_SlateMain
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FRONTIER COMMAND OS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Active Sites: <Token.Name=TotalSites>  |  Pending Income: <Token.Name=TotalPendCr> cr
+      Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
+
+      [ YOUR WALLET ]
+      - Credits: <Token.Name=PlayCr> cr
+      - Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+
+      Welcome to Frontier Command OS. Manage all restored bases, fast travel, wire credits, build modules at your feet, or read the built-in Field Guide.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: All Sites
+  Flags:
+  - CreatesNewWindow
+  ID: 1
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A1:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Travel & Map
+  Flags:
+  - CreatesNewWindow
+  ID: 2
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A2:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Field Build
+  Flags:
+  - CreatesNewWindow
+  ID: 3
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A3:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Field Tools
+  Flags:
+  - CreatesNewWindow
+  ID: 4
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A4:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: Field Guide
+  Flags:
+  - CreatesNewWindow
+  ID: 5
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A5:FrontierRestoration.esm
+- Text:
+    TargetLanguage: English
+    Value: OS Settings
+  Flags:
+  - CreatesNewWindow
+  ID: 6
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A6:FrontierRestoration.esm

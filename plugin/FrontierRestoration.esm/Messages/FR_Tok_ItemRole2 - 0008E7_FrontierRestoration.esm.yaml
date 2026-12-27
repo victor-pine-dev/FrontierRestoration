@@ -1,0 +1,11 @@
+FormKey: 0008E7:FrontierRestoration.esm
+EditorID: FR_Tok_ItemRole2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Step 2: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)'
+Name:
+  TargetLanguage: English
+  Value: 'Step 2: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)'
+Flags: []
+BNAM: 4294967295

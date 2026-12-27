@@ -3,7 +3,7 @@ EditorID: FR_Msg_ChooseFaction
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Choose who will staff and guard this facility:'
+  Value: 'Step 3 - Choose who staffs this site (also sets its Terminal OS theme if Auto-Match is ON):'
 Flags:
 - MessageBox
 - 0x4

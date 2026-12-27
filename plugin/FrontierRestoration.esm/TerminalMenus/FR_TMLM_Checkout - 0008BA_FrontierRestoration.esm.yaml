@@ -1,0 +1,38 @@
+FormKey: 0008BA:FrontierRestoration.esm
+EditorID: FR_TMLM_Checkout
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CONTRACTOR CHECKOUT
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Order: <Token.Name=ChkItemTok>
+      Status: <Token.Name=ChkStatusTok>
+
+      [ PAYMENT OPTIONS ]
+      - Option 1 (Full Credits / Free Action): <Token.Name=ChkFullCr> cr
+      - Option 2 (Discount + Materials): <Token.Name=ChkDiscCr> cr + <Token.Name=ChkIron> Iron, <Token.Name=ChkAlum> Aluminum, <Token.Name=ChkWire> Zero Wire
+
+      [ YOUR CURRENT WALLET ]
+      - Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+
+      [ RESULT ]
+      <Token.Name=ChkMsgTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: 'Confirm: Pay Full Credits (or Free Place / Pack Up if Owned)'
+  ID: 701
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Confirm: Pay Discounted Credits + Materials'
+  ID: 702
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

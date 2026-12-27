@@ -1,0 +1,11 @@
+FormKey: 0008FE:FrontierRestoration.esm
+EditorID: FR_Tok_ChkNoSite
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: No restored site nearby - stand within 60m to 100m.
+Name:
+  TargetLanguage: English
+  Value: No restored site nearby - stand within 60m to 100m.
+Flags: []
+BNAM: 4294967295

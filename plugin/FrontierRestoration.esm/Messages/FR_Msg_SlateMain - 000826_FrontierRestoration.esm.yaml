@@ -3,7 +3,9 @@ EditorID: FR_Msg_SlateMain
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Frontier Command Slate - Active Sites: %.0f'
+  Value: |-
+    Frontier Command Slate (Classic Mode) - Active Sites: %.0f
+    Manage restored bases, fast travel, build modules, or switch back to the full-screen Terminal OS.
 Flags:
 - MessageBox
 - 0x4
@@ -11,7 +13,7 @@ BNAM: 4294967295
 MenuButtons:
 - Text:
     TargetLanguage: English
-    Value: Site Status Report
+    Value: All Sites Status Report
 - Text:
     TargetLanguage: English
     Value: Fast Travel & Map Markers
@@ -23,16 +25,19 @@ MenuButtons:
     Value: Build / Pack Up Module Bundle Here
 - Text:
     TargetLanguage: English
-    Value: Place Construction Beacon Here (Work Order)
+    Value: Order Construction Beacon Here (48h Build)
 - Text:
     TargetLanguage: English
     Value: Move Nearest Console Here
 - Text:
     TargetLanguage: English
-    Value: Assign Staff Here (Inside Building / Work Zone)
+    Value: Assign Staff Work Zone Here
 - Text:
     TargetLanguage: English
-    Value: Order Restoration Relay
+    Value: Order Extra Restoration Relay (1,500 cr)
+- Text:
+    TargetLanguage: English
+    Value: Switch Back to Terminal OS Mode
 - Text:
     TargetLanguage: English
     Value: Close

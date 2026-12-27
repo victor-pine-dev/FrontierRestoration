@@ -1,0 +1,11 @@
+FormKey: 0008E0:FrontierRestoration.esm
+EditorID: FR_Tok_ProjIdle
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Idle (Ready for Work Order)
+Name:
+  TargetLanguage: English
+  Value: Idle (Ready for Work Order)
+Flags: []
+BNAM: 4294967295

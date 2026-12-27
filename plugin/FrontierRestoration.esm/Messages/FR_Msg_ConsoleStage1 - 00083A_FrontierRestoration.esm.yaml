@@ -4,8 +4,8 @@ FormVersion: 582
 Description:
   TargetLanguage: English
   Value: |-
-    Restoration Console - Step 2 of 3: Choose Facility Type
-    Area secured! Pick Farm, Mine, Trade, or Research to spawn the Yield Locker and unlock Modules (5,000 cr, or 2,000 cr + mats).
+    Restoration Console - Step 2 of 3: Choose Facility Role
+    Area secured! Pick Mining, Trade, Research, or Agri-Farm to spawn your Yield Locker and unlock Modules (5,000 cr, or 2,000 cr + mats).
 Flags:
 - MessageBox
 - 0x4

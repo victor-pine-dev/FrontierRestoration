@@ -1,0 +1,11 @@
+FormKey: 0008E6:FrontierRestoration.esm
+EditorID: FR_Tok_ItemRole1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Step 2: Mining Operation (1,200 cr/day + Ore)'
+Name:
+  TargetLanguage: English
+  Value: 'Step 2: Mining Operation (1,200 cr/day + Ore)'
+Flags: []
+BNAM: 4294967295
