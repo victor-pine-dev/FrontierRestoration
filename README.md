@@ -1,3 +1,5 @@
+> **Moved:** Active development has moved to the unified monorepo: https://github.com/victor-pine-dev/StarfieldMods (`FrontierRestoration/`). This repository is archived as a historical mirror.
+
 # Frontier Restoration (Starfield Mod)
 
 **Frontier Restoration** is a pure **Creation Kit + Papyrus** mod for *Starfield* (PC / Steam) that lets you reclaim abandoned mines, surface outposts, and space stations—restoring order, flipping turrets/robots to your side, installing pre-furnished facility modules without tedious item-by-item placing, and staffing operations that generate credits and supplies.
