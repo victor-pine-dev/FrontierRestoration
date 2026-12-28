@@ -144,6 +144,11 @@ Int ChkDiscCr = 0
 Int ChkIron = 0
 Int ChkAlum = 0
 Int ChkWire = 0
+; v1.8.1 dual cached refs so Slate and Site Console stay warm without recreating
+ObjectReference HiddenSlateTermRef
+Int HiddenSlateTheme = -1
+ObjectReference HiddenSiteTermRef
+Int HiddenSiteTheme = -1
 
 Bool Function IsClassicPopupMode()
     Return bUseClassicPopup
@@ -193,7 +198,16 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     SyncMapTracking()
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     If HiddenTerminalRef != None
-        RegisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
+        UnregisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
+        HiddenTerminalRef.DisableNoWait(false)
+        HiddenTerminalRef.Delete()
+        HiddenTerminalRef = None
+    EndIf
+    If HiddenSlateTermRef != None
+        RegisterForRemoteEvent(HiddenSlateTermRef, "OnTerminalMenuItemRun")
+    EndIf
+    If HiddenSiteTermRef != None
+        RegisterForRemoteEvent(HiddenSiteTermRef, "OnTerminalMenuItemRun")
     EndIf
 EndEvent
 
@@ -729,19 +743,20 @@ Function RequestOpenCommandSlate(Actor akPlayer)
         Return
     EndIf
 
-    If Utility.IsGameMenuPaused()
-        Debug.Notification("Frontier Command OS ready - close Inventory to open! (Tip: Favorite the slate for 1-key open.)")
+    If !Utility.IsGameMenuPaused()
+        OpenSlateTerminalOS(akPlayer)
+        Return
     EndIf
-    StartTimer(0.1, 1)
+
+    Debug.Notification("Frontier Command OS ready - close Inventory to open! (Tip: Favorite the slate for 1-key open.)")
+    StartTimer(0.01, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)
     If aiTimerID == 1
         OpenSlateTerminalOS(Game.GetPlayer())
     ElseIf aiTimerID == 2
-        If HiddenTerminalRef != None
-            HiddenTerminalRef.DisableNoWait(false)
-        EndIf
+        ; Keep cached terminals warm & 3D-loaded at 0.001 scale for instant reopen
     ElseIf aiTimerID == 3
         If PendingMoveConsoleSite == None
             PendingMoveTicks = 0
@@ -908,41 +923,67 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
         Return
     EndIf
 
-    If HiddenTerminalRef != None && (HiddenTerminalMode != aiMode || HiddenTerminalTheme != aiTheme)
-        UnregisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
-        HiddenTerminalRef.DisableNoWait(false)
-        HiddenTerminalRef.Delete()
-        HiddenTerminalRef = None
+    ObjectReference termRef = None
+    Bool needsWarmup = false
+
+    If aiMode == 1
+        If HiddenSlateTermRef != None && HiddenSlateTheme != aiTheme
+            UnregisterForRemoteEvent(HiddenSlateTermRef, "OnTerminalMenuItemRun")
+            HiddenSlateTermRef.DisableNoWait(false)
+            HiddenSlateTermRef.Delete()
+            HiddenSlateTermRef = None
+        EndIf
+        If HiddenSlateTermRef == None
+            HiddenSlateTermRef = akPlayer.PlaceAtMe(akTermForm, 1, true, false, false)
+            HiddenSlateTheme = aiTheme
+            needsWarmup = true
+            If HiddenSlateTermRef != None
+                RegisterForRemoteEvent(HiddenSlateTermRef, "OnTerminalMenuItemRun")
+            EndIf
+        EndIf
+        termRef = HiddenSlateTermRef
+    Else
+        If HiddenSiteTermRef != None && HiddenSiteTheme != aiTheme
+            UnregisterForRemoteEvent(HiddenSiteTermRef, "OnTerminalMenuItemRun")
+            HiddenSiteTermRef.DisableNoWait(false)
+            HiddenSiteTermRef.Delete()
+            HiddenSiteTermRef = None
+        EndIf
+        If HiddenSiteTermRef == None
+            HiddenSiteTermRef = akPlayer.PlaceAtMe(akTermForm, 1, true, false, false)
+            HiddenSiteTheme = aiTheme
+            needsWarmup = true
+            If HiddenSiteTermRef != None
+                RegisterForRemoteEvent(HiddenSiteTermRef, "OnTerminalMenuItemRun")
+            EndIf
+        EndIf
+        termRef = HiddenSiteTermRef
     EndIf
 
-    If HiddenTerminalRef == None
-        HiddenTerminalRef = akPlayer.PlaceAtMe(akTermForm, 1, true, false, false)
-        HiddenTerminalMode = aiMode
-        HiddenTerminalTheme = aiTheme
-    EndIf
-
-    If HiddenTerminalRef == None
+    If termRef == None
         Debug.Notification("Could not open Frontier OS Terminal - opening Classic menu.")
         OpenCommandSlateMenu(akPlayer)
         Return
     EndIf
 
-    Float yaw = akPlayer.GetAngleZ()
-    HiddenTerminalRef.MoveTo(akPlayer, -0.8 * Math.Sin(yaw), -0.8 * Math.Cos(yaw), 0.1, false)
-    HiddenTerminalRef.SetScale(0.01)
-    HiddenTerminalRef.EnableNoWait(false)
-    HiddenTerminalRef.WaitFor3DLoad()
+    If needsWarmup || termRef.IsDisabled() || !termRef.Is3DLoaded() || termRef.GetDistance(akPlayer) > 40.0
+        termRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
+        termRef.SetScale(0.001)
+        termRef.EnableNoWait(false)
+        termRef.WaitFor3DLoad()
+    EndIf
 
-    RegisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
-    PopulateAllTerminalTokens(HiddenTerminalRef, akPlayer)
-    SetTokenDataSafe(HiddenTerminalRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+    PopulateDesktopTokens(termRef, akPlayer, aiMode)
+    SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
 
-    Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
-    StartTimer(0.5, 2)
+    Bool ok = termRef.Activate(akPlayer, true)
 
     If !ok
         Debug.Notification("Terminal OS blocked here (seated/menu) - opening Classic menu.")
         OpenCommandSlateMenu(akPlayer)
+    Else
+        Utility.WaitMenuPause(0.05)
+        PopulateSubpageTokens(termRef, akPlayer)
     EndIf
 EndFunction
 
@@ -978,13 +1019,85 @@ Function PopulateWalletTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("PlayZW", zw)
 EndFunction
 
-Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
+Function PopulateDesktopTokens(ObjectReference t, Actor p, Int aiMode)
     EnsureInitialized()
     If t == None || p == None
         Return
     EndIf
 
     PopulateWalletTokens(t, p)
+
+    If aiMode == 1
+        Int totalPend = 0
+        Int i = 0
+        While i < ActiveSites.Length
+            If ActiveSites[i] != None
+                totalPend += ActiveSites[i].GetPendingCredits()
+            EndIf
+            i += 1
+        EndWhile
+        t.AddTextReplacementValue("TotalSites", ActiveSites.Length)
+        t.AddTextReplacementValue("TotalPendCr", totalPend)
+
+        FR_SiteConsoleScript nearSite = FindNearestSite(p, 100.0)
+        If nearSite == None
+            nearSite = ActiveTerminalSite
+        EndIf
+        If nearSite != None
+            t.AddTextReplacementValue("NearSiteNum", nearSite.GetSiteNumber())
+            SetTokenDataSafe(t, "NearRoleTok", GetRoleToken(nearSite.GetSiteRole()))
+        Else
+            t.AddTextReplacementValue("NearSiteNum", 0)
+            SetTokenDataSafe(t, "NearRoleTok", FR_Tok_None)
+        EndIf
+    Else
+        FR_SiteConsoleScript actSite = ActiveTerminalSite
+        If actSite != None
+            Int stg = actSite.GetStage()
+            t.AddTextReplacementValue("SiteNum", actSite.GetSiteNumber())
+            SetTokenDataSafe(t, "SiteStageTok", GetStageToken(stg))
+            SetTokenDataSafe(t, "SiteRoleTok", GetRoleToken(actSite.GetSiteRole()))
+            SetTokenDataSafe(t, "SiteFacTok", GetFactionToken(stg, actSite.GetFactionFlavor()))
+            t.AddTextReplacementValue("SiteStaff", actSite.GetStaffCount())
+            t.AddTextReplacementValue("SiteGrowth", actSite.GetGrowthLevel())
+            t.AddTextReplacementValue("SiteGrowthDays", actSite.GetCyclesSinceGrowth())
+            t.AddTextReplacementValue("SiteGrowthReq", actSite.GetCyclesRequiredForNextGrowth())
+            If stg >= 3
+                t.AddTextReplacementValue("SiteDailyCr", actSite.GetDailyCreditsEstimate())
+            Else
+                t.AddTextReplacementValue("SiteDailyCr", 0)
+            EndIf
+            t.AddTextReplacementValue("SitePendCr", actSite.GetPendingCredits())
+            t.AddTextReplacementValue("SitePendSup", actSite.GetPendingSupplyCycles())
+            If actSite.GetAllowRaids()
+                SetTokenDataSafe(t, "SiteSecTok", FR_Tok_SecRaids)
+            Else
+                SetTokenDataSafe(t, "SiteSecTok", FR_Tok_SecSafe)
+            EndIf
+            SetTokenDataSafe(t, "NextHintTok", GetHintToken(stg))
+        Else
+            t.AddTextReplacementValue("SiteNum", 0)
+            SetTokenDataSafe(t, "SiteStageTok", FR_Tok_None)
+            SetTokenDataSafe(t, "SiteRoleTok", FR_Tok_None)
+            SetTokenDataSafe(t, "SiteFacTok", FR_Tok_None)
+            t.AddTextReplacementValue("SiteStaff", 0)
+            t.AddTextReplacementValue("SiteGrowth", 0)
+            t.AddTextReplacementValue("SiteGrowthDays", 0)
+            t.AddTextReplacementValue("SiteGrowthReq", 5)
+            t.AddTextReplacementValue("SiteDailyCr", 0)
+            t.AddTextReplacementValue("SitePendCr", 0)
+            t.AddTextReplacementValue("SitePendSup", 0)
+            SetTokenDataSafe(t, "SiteSecTok", FR_Tok_SecSafe)
+            SetTokenDataSafe(t, "NextHintTok", FR_Tok_ChkNoSite)
+        EndIf
+    EndIf
+EndFunction
+
+Function PopulateSubpageTokens(ObjectReference t, Actor p)
+    EnsureInitialized()
+    If t == None || p == None
+        Return
+    EndIf
 
     ; Settings & Map markers
     SetTokenDataSafe(t, "ThemeTok", GetThemeToken(SlateThemeIndex))
@@ -1021,7 +1134,6 @@ Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
         EndIf
         slot += 1
     EndWhile
-    ; Sum any sites beyond slot 6 for TotalPendCr
     Int extra = 6
     While extra < ActiveSites.Length
         If ActiveSites[extra] != None
@@ -1029,11 +1141,10 @@ Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
         EndIf
         extra += 1
     EndWhile
-
     t.AddTextReplacementValue("TotalSites", ActiveSites.Length)
     t.AddTextReplacementValue("TotalPendCr", totalPend)
 
-    ; Nearest site info (Command Slate)
+    ; Nearest site info (for subpages opened from Slate)
     FR_SiteConsoleScript nearSite = FindNearestSite(p, 100.0)
     If nearSite == None
         nearSite = ActiveTerminalSite
@@ -1046,7 +1157,7 @@ Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
         SetTokenDataSafe(t, "NearRoleTok", FR_Tok_None)
     EndIf
 
-    ; Active site tokens (Site Console / Field Build)
+    ; Active site subpage tokens (Crew Growth & Module Badges)
     FR_SiteConsoleScript actSite = ActiveTerminalSite
     If actSite != None
         Int stg = actSite.GetStage()
@@ -1113,6 +1224,11 @@ Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
             mm += 1
         EndWhile
     EndIf
+EndFunction
+
+Function PopulateAllTerminalTokens(ObjectReference t, Actor p)
+    PopulateWalletTokens(t, p)
+    PopulateSubpageTokens(t, p)
 EndFunction
 
 Function PrepareCheckout(ObjectReference t, Actor p, Int aiKind, Int aiSub)
@@ -1441,13 +1557,15 @@ Function ExecutePendingCheckout(ObjectReference t, Actor p, Bool abUseDiscount)
 EndFunction
 
 Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMenuItemID, TerminalMenu akTerminalBase, ObjectReference akTerminalRef)
-    If akSender != HiddenTerminalRef && akTerminalRef != HiddenTerminalRef
+    Bool fromSlate = (HiddenSlateTermRef != None && (akSender == HiddenSlateTermRef || akTerminalRef == HiddenSlateTermRef))
+    Bool fromSite = (HiddenSiteTermRef != None && (akSender == HiddenSiteTermRef || akTerminalRef == HiddenSiteTermRef))
+    If !fromSlate && !fromSite
         Return
     EndIf
 
     ObjectReference tRef = akTerminalRef
     If tRef == None
-        tRef = HiddenTerminalRef
+        tRef = akSender
     EndIf
     Actor p = Game.GetPlayer()
     If tRef == None || p == None
